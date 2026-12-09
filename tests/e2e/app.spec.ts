@@ -10,6 +10,7 @@ test.describe("musicbyfelix Public, Auth & Security E2E", () => {
     await page.goto("/");
     await expect(page.locator("header")).toContainText("musicbyfelix");
     await expect(page.locator("h1")).toContainText(/Sound\. Crafted with intention\./i);
+    await expect(page.getByRole("heading", { name: /Studio Services/i })).toHaveCount(0);
 
     // Verify dark mode default
     const htmlClass = await page.locator("html").getAttribute("class");
