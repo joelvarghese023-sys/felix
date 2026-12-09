@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #f7f5ef;
+    --bg-elevated: #ffffff;
+    --bg-subtle: #ede9de;
+    --text-primary: #0a0a0a;
+    --text-secondary: #4a473f;
+    --text-muted: #6e695c;
+    --border-subtle: rgba(10, 10, 10, 0.12);
+    --border-gold: rgba(158, 125, 29, 0.35);
+    --accent-gold: #9e7d1d;
+    --accent-gold-bright: #d4af37;
+    --accent-champagne: #e8d6ae;
+    --player-glass: rgba(255, 255, 255, 0.9);
+  }
+
+  .dark {
+    --bg-primary: #0a0a0a;
+    --bg-elevated: #191919;
+    --bg-subtle: #121212;
+    --text-primary: #f7f5ef;
+    --text-secondary: #c9c3b4;
+    --text-muted: #8c8678;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-gold: rgba(212, 175, 55, 0.28);
+    --accent-gold: #d4af37;
+    --accent-gold-bright: #e8d6ae;
+    --accent-champagne: #e8d6ae;
+    --player-glass: rgba(16, 16, 16, 0.88);
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif-editorial {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-gold-bright);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f7f5ef 0%, #e8d6ae 48%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html:not(.dark) .gold-gradient-text {
+  background: linear-gradient(135deg, #0a0a0a 0%, #5c4610 55%, #9e7d1d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.editorial-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.editorial-card:hover {
+  border-color: var(--border-gold);
+}
+
+.glass-surface {
+  background-color: var(--player-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.65);
+}

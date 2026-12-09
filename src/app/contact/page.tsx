@@ -1,0 +1,77 @@
+import React from "react";
+import type { Metadata } from "next";
+import { Mail, MapPin, Clock } from "lucide-react";
+import { getSiteShellData, getVisibleServices } from "@/lib/data/public";
+import { BookingForm } from "@/components/contact/booking-form";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Booking & Contact",
+  description:
+    "Submit a production, mixing, mastering, or background scoring enquiry to musicbyfelix.",
+};
+
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
+  const { service } = await searchParams;
+  const [{ settings }, services] = await Promise.all([
+    getSiteShellData(),
+    getVisibleServices(),
+  ]);
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 pb-28">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5 space-y-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
+            Studio Enquiries
+          </p>
+          <h1 className="font-serif-editorial text-4xl font-medium sm:text-5xl">
+            Let’s Create <span className="italic text-[var(--accent-gold)]">Together</span>
+          </h1>
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+            Share your project brief, sonic references, and desired timeline. Every enquiry is stored safely in the studio system and reviewed directly.
+          </p>
+
+          <div className="space-y-4 border-t border-[var(--border-subtle)] pt-6 text-sm">
+            <div className="flex items-start gap-3">
+              <Mail className="h-4 w-4 text-[var(--accent-gold)] mt-1" />
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                  Studio Email
+                </p>
+                <p className="text-[var(--text-primary)]">{settings.contact_email}</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <MapPin className="h-4 w-4 text-[var(--accent-gold)] mt-1" />
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                  Location
+                </p>
+                <p className="text-[var(--text-primary)]">{settings.location_label}</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Clock className="h-4 w-4 text-[var(--accent-gold)] mt-1" />
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                  Availability
+                </p>
+                <p className="text-[var(--text-primary)]">{settings.availability_label}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7">
+          <BookingForm services={services} initialService={service} />
+        </div>
+      </div>
+    </div>
+  );
+}
