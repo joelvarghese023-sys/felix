@@ -1,12 +1,13 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, AudioWaveform, Disc3, Headphones, Sparkles } from "lucide-react";
+import { ArrowRight, AudioWaveform, Disc3, Headphones, Sliders, Sparkles } from "lucide-react";
 import {
   getPublishedAlbums,
   getPublishedComparisons,
   getPublishedProductionCredits,
   getPublishedTracks,
   getSiteShellData,
+  getVisibleServices,
   mapTrackToPlayable,
 } from "@/lib/data/public";
 import { TrackCard } from "@/components/music/track-card";
@@ -17,7 +18,7 @@ import type { PlayableTrack } from "@/types/database";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [shell, featuredTracksRaw, latestTracksRaw, featuredAlbums, credits, comparisons] =
+  const [shell, featuredTracksRaw, latestTracksRaw, featuredAlbums, credits, comparisons, services] =
     await Promise.all([
       getSiteShellData(),
       getPublishedTracks({ featuredOnly: true, limit: 4 }),
@@ -25,6 +26,7 @@ export default async function HomePage() {
       getPublishedAlbums({ featuredOnly: true, limit: 3 }),
       getPublishedProductionCredits({ featuredOnly: true, limit: 3 }),
       getPublishedComparisons({ featuredOnly: true }),
+      getVisibleServices(),
     ]);
 
   const { settings, sections, socialLinks } = shell;
@@ -358,7 +360,57 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* 7. Bottom Booking CTA */}
+      {/* 7. Services */}
+      {visibility.services !== false && (
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+                What I Do
+              </p>
+              <h2 className="mt-1 font-serif-editorial text-3xl font-medium sm:text-4xl">
+                Production <span className="italic text-[var(--accent-gold)]">Services</span>
+              </h2>
+            </div>
+            <Link
+              href="/studio"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
+            >
+              Explore Services & A/B Player
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {services.slice(0, 4).map((svc) => (
+              <div key={svc.id} className="editorial-card flex flex-col justify-between p-6">
+                <div>
+                  <Sliders className="h-5 w-5 text-[var(--accent-gold)] mb-4" />
+                  <h3 className="font-serif-editorial text-xl font-medium text-[var(--text-primary)]">
+                    {svc.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {svc.short_summary}
+                  </p>
+                </div>
+                <div className="mt-6 border-t border-[var(--border-subtle)] pt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.14em]">
+                  <span className="text-[var(--text-muted)]">
+                    {svc.show_price && svc.price_label ? svc.price_label : svc.category}
+                  </span>
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(svc.title)}`}
+                    className="text-[var(--accent-gold)] hover:underline"
+                  >
+                    Enquire →
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 8. Bottom Booking CTA */}
       {visibility.cta !== false && (
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="editorial-card relative overflow-hidden border-[var(--border-gold)] p-8 sm:p-12">
