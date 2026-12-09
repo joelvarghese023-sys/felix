@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js & OpenNext & Wrangler build outputs
+.next/
+out/
+.open-next/
+.wrangler/
+.dev.vars
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Environment variables (never commit real secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Audio processing local scratch & private masters
+processed-output/
+local-audio-masters/
+*.wav
+*.flac
+*.aiff
+*.mp3
+*.m4a
+!tests/fixtures/**/*.mp3
+!tests/fixtures/**/*.wav
+
+# Test artifacts
+coverage/
+playwright-report/
+test-results/
+.vitest/
+
+# Local reference inspiration image
+Modern Portfolio Website Design _ Creative Developer Portfolio Inspiration.jpg
