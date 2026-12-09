@@ -1,0 +1,53 @@
+name: Deploy to Cloudflare Workers (OpenNext)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ vars.ENABLE_CF_DEPLOY == 'true' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & test before deploy
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build & deploy with OpenNext + Wrangler
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+        env:
+          NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+          NEXT_PUBLIC_SITE_NAME: musicbyfelix
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED: ${{ vars.NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          STORAGE_PROVIDER: ${{ vars.STORAGE_PROVIDER }}
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          S3_REGION: ${{ secrets.S3_REGION }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          IP_HASH_SALT: ${{ secrets.IP_HASH_SALT }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ENQUIRY_NOTIFICATION_TO: ${{ secrets.ENQUIRY_NOTIFICATION_TO }}
+          ENQUIRY_NOTIFICATION_FROM: ${{ secrets.ENQUIRY_NOTIFICATION_FROM }}
+        preCommands: npm run build:cf
