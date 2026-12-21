@@ -16,7 +16,7 @@ export function BrandMark({
         <img
           src={logoUrl}
           alt={wordmark}
-          className="h-8 w-8 object-contain"
+          className="h-8 w-8 rounded-lg object-contain"
         />
       ) : (
         <svg
@@ -28,27 +28,29 @@ export function BrandMark({
           className="shrink-0"
         >
           <rect
-            x="1"
-            y="1"
-            width="34"
-            height="34"
-            stroke="#D4AF37"
-            strokeOpacity="0.65"
-            strokeWidth="1.2"
+            x="1.5"
+            y="1.5"
+            width="33"
+            height="33"
+            rx="9"
+            stroke="var(--accent-gold)"
+            strokeOpacity="0.55"
+            strokeWidth="1.25"
           />
-          {/* Refined geometric MF monogram + subtle acoustic soundbar */}
+          {/* Rounded geometric MF monogram */}
           <path
-            d="M8 25V11L14.5 20L21 11V25"
-            stroke="#D4AF37"
-            strokeWidth="1.6"
-            strokeLinecap="square"
-            strokeLinejoin="miter"
+            d="M8.5 24.5V11.5L14.5 19.5L20.5 11.5V24.5"
+            stroke="var(--accent-gold)"
+            strokeWidth="1.65"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
-            d="M24 25V11H30M24 17.5H28.5"
-            stroke="#E8D6AE"
-            strokeWidth="1.6"
-            strokeLinecap="square"
+            d="M23.5 24.5V11.5H28.5M23.5 17.5H27.5"
+            stroke="var(--text-primary)"
+            strokeWidth="1.65"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       )}

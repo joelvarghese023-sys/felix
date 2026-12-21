@@ -101,10 +101,10 @@ export function Badge({
 }) {
   const styles = {
     default: "border-[var(--border-subtle)] text-[var(--text-secondary)] bg-[var(--bg-subtle)]",
-    gold: "border-[#D4AF37]/40 text-[#D4AF37] bg-[#D4AF37]/10",
-    success: "border-emerald-500/40 text-emerald-400 bg-emerald-500/10",
-    warning: "border-amber-500/40 text-amber-400 bg-amber-500/10",
-    danger: "border-red-500/40 text-red-400 bg-red-500/10",
+    gold: "border-[var(--border-gold)] text-[var(--accent-gold)] bg-[#D4AF37]/10",
+    success: "border-emerald-500/40 text-emerald-500 dark:text-emerald-400 bg-emerald-500/10",
+    warning: "border-amber-500/40 text-amber-600 dark:text-amber-400 bg-amber-500/10",
+    danger: "border-red-500/40 text-red-600 dark:text-red-400 bg-red-500/10",
   };
   return (
     <span

@@ -55,6 +55,16 @@
   h3,
   .font-serif-editorial {
     font-family: var(--font-serif), Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.28);
+    color: var(--text-primary);
   }
 
   *:focus-visible {
@@ -103,6 +113,11 @@ html:not(.dark) .gold-gradient-text {
 
 .editorial-card:hover {
   border-color: var(--border-gold);
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.45);
+}
+
+html:not(.dark) .editorial-card:hover {
+  box-shadow: 0 12px 28px -18px rgba(10, 10, 10, 0.14);
 }
 
 .glass-surface {

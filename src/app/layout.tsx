@@ -98,12 +98,20 @@ export default async function RootLayout({
           <ToastProvider>
             <PlayerProvider>
               <PwaRegister />
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[90] focus:rounded-full focus:bg-[#D4AF37] focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.14em] focus:text-[#0A0A0A]"
+              >
+                Skip to main content
+              </a>
               <Navbar
                 wordmark={shellData.settings.wordmark_text}
                 logoUrl={shellData.settings.logo_url}
                 userRole={auth?.role ?? null}
               />
-              <main className="flex-1">{children}</main>
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
               <Footer settings={shellData.settings} socialLinks={shellData.socialLinks} />
               <GlobalPlayerBar />
             </PlayerProvider>

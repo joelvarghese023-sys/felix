@@ -391,9 +391,9 @@ export function GlobalPlayerBar() {
               type="button"
               onClick={() => toggleFavourite(currentTrack.id)}
               aria-label={isFav ? "Remove from favourites" : "Save to favourites"}
-              className="hidden sm:inline-flex p-1.5 text-[var(--text-secondary)] hover:text-[#D4AF37]"
+              className="hidden sm:inline-flex p-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
             >
-              <Heart className={cn("h-4 w-4", isFav && "fill-[#D4AF37] text-[#D4AF37]")} />
+              <Heart className={cn("h-4 w-4", isFav && "fill-[var(--accent-gold)] text-[var(--accent-gold)]")} />
             </button>
           </div>
 

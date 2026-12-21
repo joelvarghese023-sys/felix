@@ -110,15 +110,15 @@ export function TrackCard({
             type="button"
             onClick={() => toggleFavourite(track.id)}
             aria-label={isFav ? "Remove from favourites" : "Add to favourites"}
-            className="p-2 text-[var(--text-secondary)] hover:text-[#D4AF37]"
+            className="p-2 text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
           >
-            <Heart className={cn("h-4 w-4", isFav && "fill-[#D4AF37] text-[#D4AF37]")} />
+            <Heart className={cn("h-4 w-4", isFav && "fill-[var(--accent-gold)] text-[var(--accent-gold)]")} />
           </button>
           <button
             type="button"
             onClick={handleShare}
             aria-label={`Share ${track.title}`}
-            className="p-2 text-[var(--text-secondary)] hover:text-[#D4AF37]"
+            className="p-2 text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
           >
             <Share2 className="h-4 w-4" />
           </button>
@@ -195,9 +195,9 @@ export function TrackCard({
             type="button"
             onClick={() => toggleFavourite(track.id)}
             aria-label={isFav ? "Remove from favourites" : "Save to favourites"}
-            className="hover:text-[#D4AF37]"
+            className="hover:text-[var(--accent-gold)]"
           >
-            <Heart className={cn("h-3.5 w-3.5", isFav && "fill-[#D4AF37] text-[#D4AF37]")} />
+            <Heart className={cn("h-3.5 w-3.5", isFav && "fill-[var(--accent-gold)] text-[var(--accent-gold)]")} />
           </button>
         </div>
       </div>

@@ -80,6 +80,7 @@ export function SelectedWorksColumns({
           {showAnalysis && view === "columns" && (
             <button
               type="button"
+              aria-pressed={analysisExpanded}
               onClick={() => setAnalysisExpanded((v) => !v)}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors",
@@ -97,6 +98,7 @@ export function SelectedWorksColumns({
               href={driveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open Google Drive Portfolio in a new tab"
               className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
             >
               Google Drive
@@ -112,6 +114,7 @@ export function SelectedWorksColumns({
         >
           <button
             type="button"
+            aria-pressed={view === "columns"}
             onClick={() => setView("columns")}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors",
@@ -124,6 +127,7 @@ export function SelectedWorksColumns({
           </button>
           <button
             type="button"
+            aria-pressed={view === "table"}
             onClick={() => setView("table")}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors",
@@ -227,7 +231,7 @@ export function SelectedWorksColumns({
                       <span
                         className={cn(
                           "inline-flex items-center gap-1",
-                          a.truePeakDb > 0 && "text-amber-400 font-medium"
+                          a.truePeakDb > 0 && "text-amber-600 dark:text-amber-400 font-medium"
                         )}
                       >
                         {a.truePeakDb > 0 && <AlertTriangle className="h-3 w-3" />}
@@ -286,7 +290,7 @@ export function SelectedWorksColumns({
                       isCurrent && "bg-[#D4AF37]/5"
                     )}
                   >
-                    <td className="p-4 font-mono text-[#D4AF37]">{item.number}</td>
+                    <td className="p-4 font-mono text-[var(--accent-gold)]">{item.number}</td>
                     <td className="p-4">
                       {playable ? (
                         <button
@@ -324,7 +328,7 @@ export function SelectedWorksColumns({
                     <td
                       className={cn(
                         "p-4 font-mono",
-                        a && a.truePeakDb > 0 ? "text-amber-400 font-semibold" : ""
+                        a && a.truePeakDb > 0 ? "text-amber-600 dark:text-amber-400 font-semibold" : ""
                       )}
                     >
                       {a ? `${a.truePeakDb > 0 ? `+${a.truePeakDb}` : a.truePeakDb} dB` : "—"}

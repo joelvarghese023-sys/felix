@@ -68,7 +68,7 @@ export function InteractiveWaveform({
       cursorWidth: 1,
       barWidth: 2,
       barGap: 2,
-      barRadius: 1,
+      barRadius: 2,
       normalize: true,
       interact: Boolean(onSeekRef.current),
       peaks: safePeaks,
@@ -112,8 +112,13 @@ export function InteractiveWaveform({
   }, [currentTime, duration, isActive]);
 
   return (
-    <div className={cn("relative w-full select-none", className)}>
-      {!isReady && <Skeleton className="w-full" />}
+    <div
+      className={cn("relative w-full select-none", className)}
+      style={{ minHeight: height }}
+    >
+      {!isReady && (
+        <Skeleton className="absolute inset-0 w-full rounded-lg" />
+      )}
       <div
         ref={containerRef}
         aria-label="Interactive audio waveform"

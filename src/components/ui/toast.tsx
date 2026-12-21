@@ -51,9 +51,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             className="pointer-events-auto glass-surface flex items-start gap-3 rounded-2xl border border-[var(--border-gold)] p-4 shadow-2xl"
           >
             <div className="mt-0.5 shrink-0">
-              {t.type === "success" && <CheckCircle2 className="h-4 w-4 text-[#D4AF37]" />}
-              {t.type === "error" && <AlertCircle className="h-4 w-4 text-red-400" />}
-              {t.type === "info" && <Info className="h-4 w-4 text-[#E8D6AE]" />}
+              {t.type === "success" && <CheckCircle2 className="h-4 w-4 text-[var(--accent-gold)]" />}
+              {t.type === "error" && <AlertCircle className="h-4 w-4 text-red-500 dark:text-red-400" />}
+              {t.type === "info" && <Info className="h-4 w-4 text-[var(--accent-gold)]" />}
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-primary)]">

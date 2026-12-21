@@ -49,19 +49,13 @@ export default async function MusicCataloguePage() {
           Music <span className="italic text-[var(--accent-gold)]">Catalogue</span>
         </h1>
         <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          Stream published tracks directly, or listen through the five chronological Malayalam production projects below.
+          Listen through Felix Manoj&apos;s five chronological Malayalam production projects directly — no account required.
         </p>
       </div>
 
-      <CatalogueClient
-        tracks={tracks}
-        trendingTracks={trendingTracks}
-        featuredTracks={featuredTracks}
-      />
-
-      {/* Selected Production Projects (Low-Density Multi-Column View) */}
-      <section id="explorations" className="space-y-10 border-t border-[var(--border-subtle)] pt-20">
-        <div className="space-y-3">
+      {/* Selected Production Projects Front-and-Center */}
+      <section id="explorations" className="space-y-10">
+        <div className="space-y-2">
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-gold)]">
             01 – 05 · Chronological Progression
           </p>
@@ -77,6 +71,24 @@ export default async function MusicCataloguePage() {
           showAnalysis={true}
           compact={false}
           defaultView="columns"
+        />
+      </section>
+
+      {/* Official Released Catalogue & Search/Filter */}
+      <section className="space-y-10 border-t border-[var(--border-subtle)] pt-20">
+        <div className="space-y-2">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-gold)]">
+            Published Library
+          </p>
+          <h2 className="font-serif-editorial text-3xl font-medium sm:text-4xl">
+            Official <span className="italic text-[var(--accent-gold)]">Releases</span>
+          </h2>
+        </div>
+
+        <CatalogueClient
+          tracks={tracks}
+          trendingTracks={trendingTracks}
+          featuredTracks={featuredTracks}
         />
       </section>
     </div>

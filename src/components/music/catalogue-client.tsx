@@ -309,29 +309,27 @@ export function CatalogueClient({
             </div>
           )}
         </>
+      ) : tracks.length === 0 ? (
+        <p className="py-6 text-sm text-[var(--text-muted)]">
+          Official releases will appear here once published from the Producer Dashboard.
+        </p>
       ) : (
         <EmptyState
           icon={<Disc3 className="h-6 w-6" />}
-          title={tracks.length === 0 ? "Catalogue Coming Soon" : "No Matching Tracks"}
-          description={
-            tracks.length === 0
-              ? "Published tracks will appear here as soon as they are uploaded and released from the Studio Admin Dashboard."
-              : "Try clearing one of your active genre, mood, or search filters."
-          }
+          title="No Matching Tracks"
+          description="Try clearing one of your active genre, mood, or search filters."
           action={
-            tracks.length > 0 ? (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSearch("");
-                  setGenre("all");
-                  setMood("all");
-                  setYear("all");
-                }}
-              >
-                Reset Filters
-              </Button>
-            ) : undefined
+            <Button
+              variant="outline"
+              onClick={() => {
+                setSearch("");
+                setGenre("all");
+                setMood("all");
+                setYear("all");
+              }}
+            >
+              Reset Filters
+            </Button>
           }
         />
       )}
