@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "musicbyfelix — Sound. Crafted with intention.",
+    name: "musicbyfelix — Music. Crafted with emotion.",
     short_name: "musicbyfelix",
-    description: "Official music producer portfolio and audio streaming platform for musicbyfelix.",
+    description:
+      "Portfolio of Felix Manoj — Music Producer, Music Programmer, and Pianist based in Mumbai, India.",
     start_url: "/",
     display: "standalone",
     background_color: "#0A0A0A",

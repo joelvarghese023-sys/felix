@@ -9,7 +9,8 @@ test.describe("musicbyfelix Public, Auth & Security E2E", () => {
 
     await page.goto("/");
     await expect(page.locator("header")).toContainText("musicbyfelix");
-    await expect(page.locator("h1")).toContainText(/Sound\. Crafted with intention\./i);
+    await expect(page.locator("h1")).toContainText(/Music\. Crafted with emotion\./i);
+    await expect(page.getByText(/MUSIC PRODUCER · MUSIC PROGRAMMER · PIANIST/i)).toBeVisible();
     await expect(page.getByRole("heading", { name: /Production Services/i })).toBeVisible();
 
     // Verify dark mode default
@@ -76,9 +77,19 @@ test.describe("musicbyfelix Public, Auth & Security E2E", () => {
   }) => {
     await page.goto("/music");
     await expect(page.getByLabel("Search music catalogue")).toBeVisible();
+    await expect(page.getByText(/Ee Angadi Kavalayil/i)).toBeVisible();
     await page.getByLabel("Search music catalogue").fill("nocturne");
     await page.getByRole("button", { name: "List view" }).click();
     await page.getByRole("button", { name: "Grid view" }).click();
+
+    await page.goto("/about");
+    await expect(page.getByText(/From Piano to Production/i)).toBeVisible();
+    await expect(page.getByText(/Emotion Over Everything/i)).toBeVisible();
+    await expect(page.getByText(/Mumbai Music Institute/i).first()).toBeVisible();
+
+    await page.goto("/studio");
+    await expect(page.getByText(/Logic Pro 12/i).first()).toBeVisible();
+    await expect(page.getByText(/MacBook Pro M4 Pro/i)).toBeVisible();
   });
 
   test("SEO sitemap, robots.txt, health API, and PWA manifest respond validly", async ({

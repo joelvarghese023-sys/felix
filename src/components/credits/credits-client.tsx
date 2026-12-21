@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { Award, Disc3, ExternalLink, Play } from "lucide-react";
 import type { PlayableTrack, ProductionCredit } from "@/types/database";
 import { usePlayer } from "@/components/audio/player-context";
@@ -139,11 +140,21 @@ export function CreditsClient({
       ) : (
         <EmptyState
           icon={<Award className="h-6 w-6" />}
-          title="Production Credits Portfolio"
+          title="Collaborations & Credited Releases"
           description={
             credits.length === 0
-              ? "Authentic production, mixing, mastering, scoring, and collaboration credits added via the Administrator Dashboard will appear here."
+              ? "Official collaborations and credited projects will be listed here as they are released. Learning covers and arrangement studies are kept separate under Selected Works."
               : `No published credits match the "${selectedRole}" filter.`
+          }
+          action={
+            credits.length === 0 ? (
+              <Link
+                href="/music#explorations"
+                className="inline-flex items-center border border-[var(--border-gold)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
+              >
+                View Covers &amp; Studies →
+              </Link>
+            ) : undefined
           }
         />
       )}

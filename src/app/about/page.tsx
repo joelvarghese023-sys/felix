@@ -2,15 +2,19 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Award, Disc3, ArrowRight } from "lucide-react";
-import { getSiteShellData } from "@/lib/data/public";
+import {
+  FELIX_ARTISTIC_DIRECTION,
+  FELIX_IDENTITY_FACTS,
+  getSiteShellData,
+} from "@/lib/data/public";
 import { getPublicEnv } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Felix Manoj",
   description:
-    "Biography, musical background, production philosophy, and studio ethos of musicbyfelix.",
+    "Felix Manoj — emerging music producer, music programmer, and pianist based in Mumbai, India, with a Master's in Music Production from MMI.",
 };
 
 export default async function AboutPage() {
@@ -22,6 +26,13 @@ export default async function AboutPage() {
     "@type": "Person",
     name: settings.artist_name,
     alternateName: settings.wordmark_text,
+    jobTitle: "Music Producer, Music Programmer, Pianist",
+    alumniOf: "Mumbai Music Institute (MMI)",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Mumbai",
+      addressCountry: "IN",
+    },
     description: settings.short_bio,
     url: `${appUrl}/about`,
     sameAs: socialLinks.map((s) => s.url),
@@ -47,12 +58,13 @@ export default async function AboutPage() {
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center">
                 <Disc3 className="h-14 w-14 text-[#D4AF37]/40 mb-4" />
-                <p className="font-serif-editorial text-2xl text-[#E8D6AE]">
-                  {settings.wordmark_text}
+                <p className="font-serif-editorial text-3xl text-[#E8D6AE]">
+                  {settings.artist_name}
                 </p>
-                <p className="mt-2 text-xs text-[#8C8678]">
-                  [Placeholder Studio Portrait — Update in /admin/content]
+                <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-[#D4AF37]">
+                  Music Producer · Programmer · Pianist
                 </p>
+                <p className="mt-3 text-xs text-[#8C8678]">{settings.location_label}</p>
               </div>
             )}
           </div>
@@ -63,7 +75,7 @@ export default async function AboutPage() {
             About the Producer
           </p>
           <h1 className="font-serif-editorial text-4xl font-medium sm:text-6xl">
-            {settings.artist_name} <span className="italic text-[var(--accent-gold)]">· {settings.wordmark_text}</span>
+            Felix <span className="italic text-[var(--accent-gold)]">· {settings.wordmark_text}</span>
           </h1>
           <p className="text-base leading-relaxed text-[var(--text-secondary)] whitespace-pre-line">
             {settings.full_bio}
@@ -74,25 +86,25 @@ export default async function AboutPage() {
               href="/music"
               className="bg-[#D4AF37] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
             >
-              Listen to Catalogue
+              Listen to Music
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 border border-[var(--border-gold)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)] hover:bg-[#D4AF37]/10"
             >
-              Start a Project <ArrowRight className="h-4 w-4 text-[var(--accent-gold)]" />
+              Connect &amp; Collaborate <ArrowRight className="h-4 w-4 text-[var(--accent-gold)]" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Editorial Grid: Background, Philosophy, Genres, Experience */}
+      {/* Two Primary Information Cards Underneath Biography */}
       <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="editorial-card p-7 space-y-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
             01 · Musical Background
           </p>
-          <h2 className="font-serif-editorial text-2xl font-medium">Foundations & Craft</h2>
+          <h2 className="font-serif-editorial text-2xl font-medium">From Piano to Production</h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] whitespace-pre-line">
             {settings.musical_background}
           </p>
@@ -102,29 +114,63 @@ export default async function AboutPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
             02 · Production Philosophy
           </p>
-          <h2 className="font-serif-editorial text-2xl font-medium">Intention & Restraint</h2>
+          <h2 className="font-serif-editorial text-2xl font-medium">Emotion Over Everything</h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] whitespace-pre-line">
             {settings.production_philosophy}
           </p>
         </div>
+      </section>
 
-        <div className="editorial-card p-7 space-y-3">
+      {/* Professional Identity Snapshot */}
+      <section className="space-y-6">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+            Profile Snapshot
+          </p>
+          <h2 className="mt-1 font-serif-editorial text-3xl font-medium">Professional Identity</h2>
+        </div>
+
+        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {FELIX_IDENTITY_FACTS.map((fact) => (
+            <div key={fact.label} className="editorial-card p-4">
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                {fact.label}
+              </dt>
+              <dd className="mt-1.5 text-sm font-medium text-[var(--text-primary)]">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Artistic Direction & Education */}
+      <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="editorial-card p-7 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
-            03 · Genres & Influences
+            03 · Artistic Direction
           </p>
-          <h2 className="font-serif-editorial text-2xl font-medium">Sonic Palette</h2>
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-            {settings.genres_influences}
-          </p>
+          <h2 className="font-serif-editorial text-2xl font-medium">Sonic Focus</h2>
+          <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
+            {FELIX_ARTISTIC_DIRECTION.map((item, idx) => (
+              <li key={item} className="flex items-start gap-3">
+                <span className="font-mono text-xs text-[var(--accent-gold)] mt-0.5">
+                  0{idx + 1}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="editorial-card p-7 space-y-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
-            04 · Professional Experience
+            04 · Education &amp; Ambition
           </p>
-          <h2 className="font-serif-editorial text-2xl font-medium">Studio Background</h2>
+          <h2 className="font-serif-editorial text-2xl font-medium">Film Music &amp; Growth</h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] whitespace-pre-line">
             {settings.experience_summary}
+          </p>
+          <p className="pt-2 text-xs text-[var(--accent-gold)] uppercase tracking-[0.14em]">
+            {settings.genres_influences}
           </p>
         </div>
       </section>

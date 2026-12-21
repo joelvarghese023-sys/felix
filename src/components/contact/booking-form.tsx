@@ -36,7 +36,7 @@ export function BookingForm({
       full_name: "",
       email: "",
       phone: "",
-      service_required: initialService || services[0]?.title || "Full Music Production",
+      service_required: initialService || services[0]?.title || "Film Music Production",
       project_description: "",
       estimated_budget: "",
       preferred_completion_date: "",

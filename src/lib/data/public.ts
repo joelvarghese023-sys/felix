@@ -12,38 +12,125 @@ import type {
   WebsiteSection,
 } from "@/types/database";
 
+export interface SelectedWorkItem {
+  title: string;
+  category: "Cover / Arrangement" | "Original Production Study";
+  style: string;
+  note: string;
+}
+
+export const FELIX_IDENTITY_FACTS: Array<{ label: string; value: string }> = [
+  { label: "Name", value: "Felix Manoj" },
+  { label: "Profession", value: "Music Producer" },
+  { label: "Other Roles", value: "Music Programmer, Pianist" },
+  { label: "Location", value: "Mumbai, India" },
+  { label: "Education", value: "Master's in Music Production" },
+  { label: "Institute", value: "Mumbai Music Institute (MMI)" },
+  { label: "DAW", value: "Logic Pro 12" },
+  { label: "Primary Instrument", value: "Piano" },
+  { label: "Piano Experience", value: "Approximately 10 years" },
+  { label: "Musical Foundation", value: "Western music" },
+  { label: "Special Interest", value: "Film music & background scores" },
+];
+
+export const FELIX_ARTISTIC_DIRECTION: string[] = [
+  "Cinematic and emotional music",
+  "Malayalam film music and contemporary Indian arrangements",
+  "Piano-driven compositions",
+  "Indian rhythms blended with Western instrumentation",
+  "Music programming and sound design",
+];
+
+export const FELIX_STUDIO_SETUP: Array<{ category: string; item: string }> = [
+  { category: "DAW", item: "Logic Pro 12" },
+  { category: "Computer", item: "MacBook Pro M4 Pro" },
+  { category: "MIDI Controller", item: "Arturia KeyLab Essential 61" },
+  { category: "Keyboard", item: "Yamaha PSR-SX900" },
+  { category: "Audio Interface", item: "M-Audio M-Track Duo" },
+  { category: "Microphone", item: "AKG C214" },
+  { category: "Plugins", item: "Waves and Logic Pro stock plugins" },
+  { category: "Monitoring", item: "Sennheiser HD 280 Pro and Roland KC-550" },
+];
+
+export const FELIX_SELECTED_WORKS: SelectedWorkItem[] = [
+  {
+    title: "South Indian-Inspired Instrumental Study",
+    category: "Original Production Study",
+    style: "Original Composition & Programming",
+    note: "Experimental instrumental built around custom chord progressions, rhythm programming, and layered arrangements.",
+  },
+  {
+    title: "Ee Angadi Kavalayil",
+    category: "Cover / Arrangement",
+    style: "Malayalam Film Music Exploration",
+    note: "Arrangement and production study exploring harmonic voicing, instrumentation, and programming in Logic Pro.",
+  },
+  {
+    title: "Innalekalil",
+    category: "Cover / Arrangement",
+    style: "Malayalam Film Music Exploration",
+    note: "Piano-led learning cover focusing on melodic phrasing and emotional pacing.",
+  },
+  {
+    title: "Thiru Thiru",
+    category: "Cover / Arrangement",
+    style: "Malayalam Film Music Exploration",
+    note: "Rhythm programming and layered virtual instrument arrangement study.",
+  },
+  {
+    title: "Manna Jaya Jaya",
+    category: "Cover / Arrangement",
+    style: "Malayalam Film Music Exploration",
+    note: "Harmonic and textural study blending expressive keyboard layers with cinematic atmosphere.",
+  },
+  {
+    title: "Thudakkam Mangalyam",
+    category: "Cover / Arrangement",
+    style: "Malayalam Film Music Exploration",
+    note: "Contemporary Indian arrangement and MIDI orchestration practice project.",
+  },
+  {
+    title: "Ee Kalbitha",
+    category: "Cover / Arrangement",
+    style: "Malayalam Film Music Exploration",
+    note: "Learning project exploring melody, harmony, and DAW workflow depth.",
+  },
+];
+
 export const DEFAULT_ARTIST_SETTINGS: ArtistSettings = {
   id: "default",
   singleton_key: "default",
-  artist_name: "Felix",
+  artist_name: "Felix Manoj",
   wordmark_text: "musicbyfelix",
-  tagline: "Sound. Crafted with intention.",
+  tagline: "Music. Crafted with emotion.",
   logo_url: null,
   hero_image_url: null,
   profile_image_url: null,
   short_bio:
-    "[Placeholder Biography] Multi-genre music producer, arranger, and mixing engineer crafting cinematic textures, tactile rhythm, and spacious modern records.",
+    "An emerging music producer and pianist with a passion for cinematic sound, expressive melodies and thoughtful arrangements. Exploring the intersection of Indian musical influences and Western musical expression through production, programming and sound.",
   full_bio:
-    "[Placeholder Full Biography] Edit this section in the Administrator Dashboard under Website Content to share your musical history, studio craft, and artistic direction.",
+    "I'm Felix Manoj, a music producer, programmer and pianist based in Mumbai, India.\n\nMy musical journey began with the piano, an instrument I've been playing for around a decade. What started as a passion for playing music gradually evolved into a deeper interest in music production, arrangement, sound design and the art of musical storytelling.\n\nHaving completed my Master's in Music Production from Mumbai Music Institute (MMI), I've developed a foundation in music production and programming, working primarily with Logic Pro.\n\nMy musical interests span across contemporary Indian music, Western harmonies, cinematic arrangements and film scores. I am particularly drawn to Malayalam film music and the way composers use melodies, instrumentation and sound to bring stories and emotions to life.\n\nI aspire to grow within the Indian film music industry, collaborating with musicians and composers, learning through practical experience and continually developing my own musical identity.",
   musical_background:
-    "[Placeholder Musical Background] Add formal training, early instruments, and key milestones from the Administrator Dashboard.",
+    "My musical foundation comes from approximately ten years of piano playing and an appreciation for Western music. Over time, I developed an interest in music production, exploring how different instruments, harmonies and rhythms can come together to create a musical experience.",
   production_philosophy:
-    "[Placeholder Production Philosophy] Every frequency, silence, and transient serves emotional clarity.",
+    "I believe music is more than sounds and arrangements. Every melody, instrument and musical detail contributes to the emotion of a composition. My approach is centred around thoughtful arrangements, expressive instrumentation and creating sounds that serve the music.",
   genres_influences:
-    "Cinematic Electronic, Alternative R&B, Ambient Score, Modern Pop, Acoustic Fusion",
+    "Malayalam Film Music, Background Scores, Contemporary Indian Arrangements, Western Harmony, Piano-Driven Compositions, Sound Design",
   experience_summary:
-    "[Placeholder Experience Summary] Update studio capabilities, notable eras, and workflow highlights in /admin/content.",
+    "Master's in Music Production — Mumbai Music Institute (MMI). Currently building practical experience in film music production, MIDI programming, and arrangement while open to assisting composers, production houses, and collaborating artists.",
   achievements: [],
   studio_photos: [],
   contact_email: "studio@musicbyfelix.example",
-  location_label: "Remote Worldwide / Studio Sessions",
-  availability_label: "Accepting select production, mixing & scoring enquiries",
-  seo_title: "musicbyfelix — Sound. Crafted with intention.",
+  location_label: "Mumbai, India",
+  availability_label:
+    "Open to collaborations, production opportunities & industry experience",
+  seo_title: "musicbyfelix — Felix Manoj | Music Producer · Programmer · Pianist",
   seo_description:
-    "Explore original releases, curated playlists, production credits, and studio mixing services by musicbyfelix.",
+    "musicbyfelix is the portfolio of Felix Manoj — an emerging music producer, music programmer, and pianist based in Mumbai, India, focused on film music and Malayalam cinema.",
   og_image_url: null,
-  footer_text: "Sound. Crafted with intention.",
-  copyright_notice: "© 2026 musicbyfelix. All rights reserved.",
+  footer_text:
+    "Crafting sounds. Expressing emotions. Telling stories through music.",
+  copyright_notice: "© 2026 musicbyfelix · Felix Manoj. All rights reserved.",
   accent_color: "#D4AF37",
   secondary_accent_color: "#E8D6AE",
   storage_quota_bytes: 10737418240,
@@ -64,23 +151,23 @@ export const DEFAULT_ARTIST_SETTINGS: ArtistSettings = {
 
 export const DEFAULT_SERVICES: StudioService[] = [
   {
-    id: "svc-prod",
-    slug: "music-production",
-    title: "Full Music Production",
-    category: "Music Production",
+    id: "svc-film-prod",
+    slug: "film-music-production",
+    title: "Film Music Production",
+    category: "Film Music",
     short_summary:
-      "End-to-end record production from initial demo or voice memo to a release-ready master.",
+      "Cinematic arrangements, musical storytelling and background scores.",
     description:
-      "Comprehensive sonic architecture including arrangement, sound selection, instrumentation, vocal production, and final mix coordination tailored to your artistic voice.",
+      "Collaborative production and arrangement support shaped around story, mood, and emotional clarity — blending Indian melodic sensibility with Western harmonic depth.",
     deliverables: [
-      "Custom instrumental & arrangement",
-      "Stem & multitrack organization",
-      "Revision rounds included",
-      "Mix & master ready delivery",
+      "Cinematic arrangement drafts",
+      "Layered instrumentation & orchestration",
+      "Logic Pro 12 project & stem delivery",
+      "Iterative director/composer revisions",
     ],
     price_label: "Custom Project Quote",
     show_price: false,
-    turnaround_estimate: "2–4 weeks per single",
+    turnaround_estimate: "Project dependent",
     is_featured: true,
     is_visible: true,
     display_order: 1,
@@ -88,23 +175,23 @@ export const DEFAULT_SERVICES: StudioService[] = [
     updated_at: "",
   },
   {
-    id: "svc-mix",
-    slug: "mixing-and-mastering",
-    title: "Mixing & Mastering",
-    category: "Mixing & Mastering",
+    id: "svc-programming",
+    slug: "music-programming",
+    title: "Music Programming",
+    category: "Programming",
     short_summary:
-      "Translating raw multitracks into balanced, dynamic, streaming-ready records.",
+      "MIDI programming, virtual instruments, rhythms and arrangements.",
     description:
-      "Precision surgical EQ, tactile analog-style saturation, spatial depth, vocal clarity, and platform-calibrated mastering.",
+      "Detailed MIDI mockups, expressive virtual instrument performances, Indian and contemporary rhythm programming, and structured arrangement preparation in Logic Pro 12.",
     deliverables: [
-      "Stereo mixed & mastered WAV (24-bit)",
-      "Instrumental & acapella passes",
-      "TV/Performance mix",
-      "Streaming loudness check",
+      "Expressive MIDI & virtual instrument tracks",
+      "Rhythm & percussion programming",
+      "Tempo-mapped Logic Pro stems",
+      "Ready-to-record arrangement beds",
     ],
     price_label: "Custom Project Quote",
     show_price: false,
-    turnaround_estimate: "5–7 business days",
+    turnaround_estimate: "3–7 business days",
     is_featured: true,
     is_visible: true,
     display_order: 2,
@@ -112,18 +199,22 @@ export const DEFAULT_SERVICES: StudioService[] = [
     updated_at: "",
   },
   {
-    id: "svc-arr",
-    slug: "arrangement-and-instrumentation",
-    title: "Arrangement & Instrumentation",
-    category: "Arrangement",
+    id: "svc-piano",
+    slug: "piano-and-keys",
+    title: "Piano",
+    category: "Keys & Harmony",
     short_summary:
-      "Elevating songwriting with lush harmonic layering, rhythm programming, and dynamic pacing.",
+      "Piano performance, harmonies, melodies and musical expression.",
     description:
-      "Focused arrangement restructuring, string/synth layering, and rhythmic refinement to give core melodies emotional weight.",
-    deliverables: ["Annotated arrangement pass", "Tracked stems", "MIDI & tempo maps"],
+      "Rooted in approximately 10 years of piano playing and Western musical foundations — expressive keyboard parts, chord voicings, and piano-led sketching for songs and scores.",
+    deliverables: [
+      "Clean MIDI & stereo audio piano takes",
+      "Harmonic re-harmonization & voicings",
+      "Melodic sketches & motif exploration",
+    ],
     price_label: "Custom Project Quote",
     show_price: false,
-    turnaround_estimate: "1–2 weeks",
+    turnaround_estimate: "2–5 business days",
     is_featured: true,
     is_visible: true,
     display_order: 3,
@@ -131,22 +222,23 @@ export const DEFAULT_SERVICES: StudioService[] = [
     updated_at: "",
   },
   {
-    id: "svc-score",
-    slug: "background-scoring-sound-design",
-    title: "Background Scoring & Sound Design",
-    category: "Background Scoring",
+    id: "svc-audio-prod",
+    slug: "audio-production",
+    title: "Audio Production",
+    category: "Production Workflow",
     short_summary:
-      "Bespoke original scores and sonic identity for film, trailers, games, and brand films.",
+      "Recording, editing, mixing and production workflows.",
     description:
-      "Frame-accurate composition, custom foley, hybrid orchestration, and stem deliverables structured for seamless post-production.",
+      "Clean DAW session organization, vocal and instrument recording preparation, editing, balancing, and collaborative production workflows built in Logic Pro 12 with Waves and stock plugins.",
     deliverables: [
-      "Timecode-locked stereo & stem mixes",
-      "Custom sonic motifs",
-      "Alt-length cutdowns",
+      "Organized Logic Pro session & edits",
+      "Clean vocal/instrument comping",
+      "Balanced rough & final mix passes",
+      "Organized stereo & stem exports",
     ],
     price_label: "Custom Project Quote",
     show_price: false,
-    turnaround_estimate: "Project dependent",
+    turnaround_estimate: "5–10 business days",
     is_featured: true,
     is_visible: true,
     display_order: 4,
@@ -159,7 +251,7 @@ export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
   {
     id: "soc-ig",
     platform: "Instagram",
-    label: "Instagram (Placeholder)",
+    label: "Instagram",
     url: "https://instagram.com",
     icon_name: "instagram",
     is_visible: true,
@@ -168,7 +260,7 @@ export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
   {
     id: "soc-yt",
     platform: "YouTube",
-    label: "YouTube (Placeholder)",
+    label: "YouTube",
     url: "https://youtube.com",
     icon_name: "youtube",
     is_visible: true,
@@ -177,7 +269,7 @@ export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
   {
     id: "soc-sp",
     platform: "Spotify",
-    label: "Spotify (Placeholder)",
+    label: "Spotify",
     url: "https://open.spotify.com",
     icon_name: "disc",
     is_visible: true,
@@ -186,7 +278,7 @@ export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
   {
     id: "soc-sc",
     platform: "SoundCloud",
-    label: "SoundCloud (Placeholder)",
+    label: "SoundCloud",
     url: "https://soundcloud.com",
     icon_name: "audio-lines",
     is_visible: true,

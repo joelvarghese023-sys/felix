@@ -1,6 +1,6 @@
 # musicbyfelix
 
-**Tagline:** *Sound. Crafted with intention.*
+**Tagline:** *Music. Crafted with emotion.*
 
 A full-stack, production-ready music producer portfolio and audio streaming platform built with Next.js App Router, TypeScript, Tailwind CSS, Supabase (PostgreSQL + Auth + RLS), S3-compatible object storage (Backblaze B2 / Cloudflare R2), WaveSurfer.js, Web Audio API, FFmpeg, Recharts, and OpenNext for Cloudflare Workers.
 

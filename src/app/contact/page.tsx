@@ -28,13 +28,13 @@ export default async function ContactPage({
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-6">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
-            Studio Enquiries
+            Professional Enquiries &amp; Collaborations
           </p>
           <h1 className="font-serif-editorial text-4xl font-medium sm:text-5xl">
             Let’s Create <span className="italic text-[var(--accent-gold)]">Together</span>
           </h1>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-            Share your project brief, sonic references, and desired timeline. Every enquiry is stored safely in the studio system and reviewed directly.
+            Open to collaborations with music directors, composers, production houses, and independent artists — share your project brief, sonic references, or opportunity below.
           </p>
 
           <div className="space-y-4 border-t border-[var(--border-subtle)] pt-6 text-sm">

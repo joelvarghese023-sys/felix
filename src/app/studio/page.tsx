@@ -1,8 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Check, SlidersHorizontal } from "lucide-react";
-import { getPublishedComparisons, getVisibleServices } from "@/lib/data/public";
+import { ArrowRight, Check, Cpu, SlidersHorizontal } from "lucide-react";
+import {
+  FELIX_STUDIO_SETUP,
+  getPublishedComparisons,
+  getVisibleServices,
+} from "@/lib/data/public";
 import { AudioComparisonPlayer } from "@/components/audio/comparison-player";
 import { Badge, EmptyState } from "@/components/ui/primitives";
 
@@ -11,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Studio & Services",
   description:
-    "Music production, mixing, mastering, background scoring, and interactive before-and-after audio comparisons by musicbyfelix.",
+    "Film music production, music programming, piano performance, audio production workflows, and production setup of Felix Manoj (musicbyfelix).",
 };
 
 export default async function StudioServicesPage() {
@@ -25,20 +29,20 @@ export default async function StudioServicesPage() {
       <div className="border-b border-[var(--border-subtle)] pb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
-            Studio Capabilities
+            Setup &amp; Specialisations
           </p>
           <h1 className="mt-2 font-serif-editorial text-4xl font-medium sm:text-5xl">
-            Studio & <span className="italic text-[var(--accent-gold)]">Services</span>
+            Studio &amp; <span className="italic text-[var(--accent-gold)]">Services</span>
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
-            Bespoke music production, mixing & mastering, arrangement, and sound design built for emotional depth and translation.
+            Film music production, MIDI programming, piano performance, and DAW workflows built around musical storytelling and emotion.
           </p>
         </div>
         <Link
           href="/contact"
           className="inline-flex items-center gap-2 bg-[#D4AF37] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
         >
-          Request Custom Quote <ArrowRight className="h-4 w-4" />
+          Discuss a Collaboration <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
 
@@ -75,7 +79,7 @@ export default async function StudioServicesPage() {
 
             <div className="mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
               <span className="text-xs font-medium text-[var(--text-primary)]">
-                {svc.show_price && svc.price_label ? svc.price_label : "Tailored to project scope"}
+                {svc.show_price && svc.price_label ? svc.price_label : "Open for collaborations & projects"}
               </span>
               <Link
                 href={`/contact?service=${encodeURIComponent(svc.title)}`}
@@ -88,17 +92,43 @@ export default async function StudioServicesPage() {
         ))}
       </section>
 
-      {/* Before-and-After Mixing & Mastering Comparison Section */}
+      {/* Software & Equipment Setup */}
+      <section className="space-y-8 border-t border-[var(--border-subtle)] pt-14">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
+              Current Production Rig
+            </p>
+            <h2 className="mt-2 font-serif-editorial text-3xl font-medium sm:text-4xl">
+              Software &amp; <span className="italic text-[var(--accent-gold)]">Equipment</span>
+            </h2>
+          </div>
+          <Cpu className="h-6 w-6 text-[var(--accent-gold)] hidden sm:block" />
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FELIX_STUDIO_SETUP.map((gear) => (
+            <div key={gear.category} className="editorial-card p-5 space-y-1.5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)]">
+                {gear.category}
+              </p>
+              <p className="text-sm font-medium text-[var(--text-primary)]">{gear.item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Before-and-After Audio Comparison Section */}
       <section id="comparisons" className="space-y-8 border-t border-[var(--border-subtle)] pt-14">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
             Interactive A/B Showcase
           </p>
           <h2 className="mt-2 font-serif-editorial text-3xl font-medium sm:text-4xl">
-            Before & After <span className="italic text-[var(--accent-gold)]">Mixing Comparison</span>
+            Before &amp; After <span className="italic text-[var(--accent-gold)]">Audio Comparison</span>
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
-            Switch instantaneously between raw unprocessed mixes and final mastered releases at synchronized playback positions, with optional loudness matching.
+            Switch instantaneously between raw drafts and polished mixes at synchronized playback positions, with optional loudness matching.
           </p>
         </div>
 
@@ -111,8 +141,8 @@ export default async function StudioServicesPage() {
         ) : (
           <EmptyState
             icon={<SlidersHorizontal className="h-6 w-6" />}
-            title="A/B Mixing Showcases Coming Soon"
-            description="When the studio uploads Before and After mix pairs in the Administrator Dashboard, you can audition them live here."
+            title="A/B Audio Showcases Coming Soon"
+            description="When Before and After mix pairs are uploaded via the Administrator Dashboard, you can audition them live here."
           />
         )}
       </section>

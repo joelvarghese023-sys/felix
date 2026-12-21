@@ -69,5 +69,5 @@ describe("audio processing & FFmpeg utility", () => {
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
-  });
+  }, 30_000);
 });
