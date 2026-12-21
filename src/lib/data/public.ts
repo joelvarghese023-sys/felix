@@ -232,8 +232,8 @@ export const FELIX_SELECTED_WORKS: SelectedWorkItem[] = [
   {
     number: "05",
     id: "felix-work-05",
-    slug: "ee-khalbitha",
-    title: "Ee Khalbitha",
+    slug: "ee-khalbita",
+    title: "Ee Khalbita",
     subtitle: "Production Skills & First Collaboration",
     category: "Cover / Arrangement",
     style: "Malayalam · Guitarist Collaboration",

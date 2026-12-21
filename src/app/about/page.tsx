@@ -170,6 +170,9 @@ export default async function AboutPage() {
               Master&apos;s in Music Production — Mumbai Music Institute (MMI)
             </p>
             <p className="text-xs text-[var(--text-muted)]">Completed: August 2026</p>
+            <p className="pt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+              Training in music production, Logic Pro, MIDI &amp; programming, arrangement, recording, and mixing &amp; mastering fundamentals.
+            </p>
           </div>
         </div>
       </section>

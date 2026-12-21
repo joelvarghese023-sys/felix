@@ -85,7 +85,7 @@ test.describe("musicbyfelix Public, Auth & Security E2E", () => {
     await expect(page.getByText("Ee Angaadi Kavalayil")).toBeVisible();
     await expect(page.getByText("Theru There")).toBeVisible();
     await expect(page.getByText("Thodakkam Mangalyam")).toBeVisible();
-    await expect(page.getByText("Ee Khalbitha")).toBeVisible();
+    await expect(page.getByText("Ee Khalbita")).toBeVisible();
 
     await page.getByRole("button", { name: /Table View/i }).click();
     await expect(page.locator("table")).toBeVisible();
@@ -102,6 +102,7 @@ test.describe("musicbyfelix Public, Auth & Security E2E", () => {
     await expect(page.getByText(/Emotion Over Everything/i)).toBeVisible();
     await expect(page.getByText(/Mumbai Music Institute/i).first()).toBeVisible();
     await expect(page.getByText(/August 2026/i).first()).toBeVisible();
+    await expect(page.getByText(/Training in music production, Logic Pro/i)).toBeVisible();
     await expect(page.getByText(/Christian & Contemporary Worship/i).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: /Core Skills/i })).toBeVisible();
     await expect(page.getByRole("heading", { name: /Areas of Interest/i })).toBeVisible();

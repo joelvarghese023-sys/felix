@@ -34,7 +34,7 @@ export default async function ContactPage({
             Let’s Create <span className="italic text-[var(--accent-gold)]">Together</span>
           </h1>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-            Open to collaborations with music directors, composers, production houses, and independent artists — share your project brief, sonic references, or opportunity below.
+            Open to music production internships, studio opportunities, and collaborations with music directors, composers, production houses, and independent artists — share your brief or opportunity below.
           </p>
 
           <div className="space-y-4 border-t border-[var(--border-subtle)] pt-6 text-sm">
