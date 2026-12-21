@@ -56,7 +56,7 @@
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.5.1",
     "jsdom": "^26.1.0",
-    "rollup": "npm:@rollup/wasm-node@^4.70.1",
+    "rollup": "npm:@rollup/wasm-node@4.70.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
