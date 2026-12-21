@@ -40,16 +40,16 @@ export default async function MusicCataloguePage() {
     .filter((t): t is PlayableTrack => Boolean(t));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 pb-28 space-y-16">
-      <div className="border-b border-[var(--border-subtle)] pb-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
+    <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 pb-32 space-y-24">
+      <div className="space-y-4">
+        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-gold)]">
           Productions · Programming · Arrangements
         </p>
-        <h1 className="mt-2 font-serif-editorial text-4xl font-medium sm:text-5xl">
+        <h1 className="font-serif-editorial text-5xl font-medium sm:text-6xl">
           Music <span className="italic text-[var(--accent-gold)]">Catalogue</span>
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
-          Stream published tracks directly with no account required, and explore Felix Manoj&apos;s five chronological Malayalam instrumental re-production projects in Columns or Table view below.
+        <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
+          Stream published tracks directly, or listen through the five chronological Malayalam production projects below.
         </p>
       </div>
 
@@ -59,18 +59,15 @@ export default async function MusicCataloguePage() {
         featuredTracks={featuredTracks}
       />
 
-      {/* Selected Production Projects (Chronological Multi-Column View) */}
-      <section id="explorations" className="space-y-8 border-t border-[var(--border-subtle)] pt-14">
-        <div className="space-y-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
+      {/* Selected Production Projects (Low-Density Multi-Column View) */}
+      <section id="explorations" className="space-y-10 border-t border-[var(--border-subtle)] pt-20">
+        <div className="space-y-3">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-gold)]">
             01 – 05 · Chronological Progression
           </p>
-          <h2 className="font-serif-editorial text-3xl font-medium sm:text-4xl">
+          <h2 className="font-serif-editorial text-4xl font-medium sm:text-5xl">
             Selected Production <span className="italic text-[var(--accent-gold)]">Projects</span>
           </h2>
-          <p className="max-w-2xl text-sm text-[var(--text-secondary)]">
-            Interactive waveforms, persistent playback, and measured FFmpeg loudness &amp; spectral telemetry for uploaded audio previews. Toggle between multi-column cards and structured table columns.
-          </p>
         </div>
 
         <SelectedWorksColumns
@@ -78,6 +75,7 @@ export default async function MusicCataloguePage() {
           portfolioNote={FELIX_PORTFOLIO_NOTE}
           driveUrl={FELIX_CONTACT.portfolioDriveUrl}
           showAnalysis={true}
+          compact={false}
           defaultView="columns"
         />
       </section>

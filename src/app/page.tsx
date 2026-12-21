@@ -4,15 +4,10 @@ import {
   ArrowRight,
   AudioWaveform,
   Disc3,
-  ExternalLink,
   Headphones,
-  Sliders,
-  Sparkles,
 } from "lucide-react";
 import {
   FELIX_ARTISTIC_DIRECTION,
-  FELIX_CONTACT,
-  FELIX_PORTFOLIO_NOTE,
   FELIX_SELECTED_WORKS,
   getPublishedAlbums,
   getPublishedComparisons,
@@ -57,57 +52,41 @@ export default async function HomePage() {
   const visibility = settings.featured_section_visibility || {};
 
   return (
-    <div className="pb-20">
-      {/* 1. Editorial Hero */}
+    <div className="pb-28">
+      {/* 1. Airy Editorial Hero */}
       {visibility.hero !== false && (
-        <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-24">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-[#D4AF37]" />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent-gold)]">
-                  {heroSec?.subtitle || "ASPIRING MUSIC PRODUCER · KEYBOARDIST · MUSIC PROGRAMMER"}
-                </p>
-              </div>
+        <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 py-24 sm:px-8 lg:grid-cols-12 lg:items-center lg:py-36">
+            <div className="lg:col-span-7 space-y-8">
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--accent-gold)]">
+                {heroSec?.subtitle || "ASPIRING MUSIC PRODUCER · KEYBOARDIST · MUSIC PROGRAMMER"}
+              </p>
 
-              <h1 className="font-serif-editorial text-4xl font-medium leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="font-serif-editorial text-5xl font-medium leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
                 <span className="gold-gradient-text">
                   {settings.tagline || heroSec?.title || "Music. Crafted with emotion."}
                 </span>
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
+              <p className="max-w-lg text-base leading-relaxed text-[var(--text-secondary)]">
                 {settings.short_bio}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-6 pt-2">
                 <Link
                   href="/music"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#D4AF37] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:bg-[#E8D6AE]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#D4AF37] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-[#E8D6AE]"
                 >
                   <Headphones className="h-4 w-4" />
                   Listen to Music
                 </Link>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-gold)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)] transition-colors hover:bg-[#D4AF37]/10"
+                  className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-gold)]"
                 >
                   Explore My Work
-                  <ArrowRight className="h-4 w-4 text-[var(--accent-gold)]" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a
-                  href={FELIX_CONTACT.portfolioDriveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:underline"
-                >
-                  Google Drive Portfolio
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 pt-4 text-[11px] text-[var(--text-muted)]">
-                <span className="uppercase tracking-[0.18em]">{settings.availability_label}</span>
               </div>
             </div>
 
@@ -120,29 +99,16 @@ export default async function HomePage() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-between bg-[radial-gradient(circle_at_60%_30%,rgba(212,175,55,0.16),transparent_60%)] p-8 text-center">
-                    <div className="w-full flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#8C8678]">
-                      <span>01 · {settings.artist_name.toUpperCase()}</span>
-                      <span>{settings.wordmark_text}</span>
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_38%,rgba(212,175,55,0.14),transparent_62%)] p-10 text-center">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-[#D4AF37]/40 mb-6">
+                      <AudioWaveform className="h-8 w-8 text-[#D4AF37]" />
                     </div>
-                    <div className="my-auto flex flex-col items-center gap-4">
-                      <div className="flex h-24 w-24 items-center justify-center rounded-2xl border border-[#D4AF37]/50">
-                        <AudioWaveform className="h-10 w-10 text-[#D4AF37]" />
-                      </div>
-                      <p className="font-serif-editorial text-3xl text-[#E8D6AE]">
-                        {settings.artist_name}
-                      </p>
-                      <p className="text-[11px] uppercase tracking-[0.18em] text-[#D4AF37]">
-                        Aspiring Producer · Keyboardist · Programmer
-                      </p>
-                      <p className="max-w-xs text-xs leading-relaxed text-[#8C8678]">
-                        Master&apos;s in Music Production, Mumbai Music Institute (MMI) · Completed Aug 2026. 10+ years of keyboard experience focused on Malayalam film music &amp; Indian contemporary production.
-                      </p>
-                    </div>
-                    <div className="w-full border-t border-white/10 pt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#8C8678]">
-                      <span>{settings.location_label}</span>
-                      <span>Logic Pro 12</span>
-                    </div>
+                    <p className="font-serif-editorial text-3xl text-[#E8D6AE]">
+                      {settings.artist_name}
+                    </p>
+                    <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#8C8678]">
+                      {settings.location_label}
+                    </p>
                   </div>
                 )}
               </div>
@@ -151,29 +117,29 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* 2. Featured Music & Selected Explorations */}
+      {/* 2. Featured Music & Selected Projects */}
       {visibility.featuredTracks !== false && (
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+        <section className="mx-auto max-w-6xl px-6 py-24 sm:px-8 lg:py-28">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-gold)]">
                 Selected Works
               </p>
-              <h2 className="mt-1 font-serif-editorial text-3xl font-medium sm:text-4xl">
+              <h2 className="mt-2 font-serif-editorial text-4xl font-medium sm:text-5xl">
                 Featured <span className="italic text-[var(--accent-gold)]">Music</span>
               </h2>
             </div>
             <Link
-              href="/music"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
+              href="/music#explorations"
+              className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
             >
-              View Full Catalogue
+              Full Catalogue &amp; Analysis
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           {featuredTracks.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {featuredTracks.map((track) => (
                 <TrackCard
                   key={track.id}
@@ -184,38 +150,24 @@ export default async function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="space-y-6">
-              <SelectedWorksColumns
-                works={FELIX_SELECTED_WORKS}
-                portfolioNote={FELIX_PORTFOLIO_NOTE}
-                driveUrl={FELIX_CONTACT.portfolioDriveUrl}
-                showAnalysis={true}
-                defaultView="columns"
-              />
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-4 text-xs text-[var(--text-secondary)]">
-                <span>
-                  Covers, arrangements, and learning studies are clearly distinguished from official releases and professional credits.
-                </span>
-                <Link
-                  href="/music#explorations"
-                  className="font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:underline"
-                >
-                  Open Full Portfolio View →
-                </Link>
-              </div>
-            </div>
+            <SelectedWorksColumns
+              works={FELIX_SELECTED_WORKS}
+              showAnalysis={false}
+              compact={true}
+              defaultView="columns"
+            />
           )}
         </section>
       )}
 
       {/* 3. Artistic Direction & Philosophy */}
-      <section className="border-y border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:px-8">
-          <div className="lg:col-span-5 space-y-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+      <section className="border-y border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-24 lg:py-28">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 sm:px-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5 space-y-5">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-gold)]">
               {statementSec?.subtitle || "ARTISTIC DIRECTION"}
             </p>
-            <h2 className="font-serif-editorial text-3xl font-medium leading-tight sm:text-4xl">
+            <h2 className="font-serif-editorial text-4xl font-medium leading-tight sm:text-5xl">
               {statementSec?.title || "Emotion Over Everything."}
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -223,23 +175,25 @@ export default async function HomePage() {
             </p>
             <Link
               href={statementSec?.cta_href || "/about"}
-              className="inline-flex items-center gap-2 pt-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:underline"
+              className="inline-flex items-center gap-2 pt-3 text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:underline"
             >
               {statementSec?.cta_label || `About Felix`}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <ul className="lg:col-span-7 divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
             {FELIX_ARTISTIC_DIRECTION.map((idea, idx) => (
-              <div key={idea} className="editorial-card p-5 flex items-start gap-3">
-                <span className="font-mono text-xs text-[var(--accent-gold)] mt-0.5">
+              <li key={idea} className="flex items-baseline gap-6 py-5">
+                <span className="font-mono text-xs text-[var(--accent-gold)]">
                   0{idx + 1}
                 </span>
-                <p className="text-sm leading-relaxed text-[var(--text-primary)]">{idea}</p>
-              </div>
+                <span className="font-serif-editorial text-2xl font-normal text-[var(--text-primary)]">
+                  {idea}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -401,96 +355,91 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* 7. Services */}
+      {/* 7. Services (Open Hairline Grid) */}
       {visibility.services !== false && (
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+        <section className="mx-auto max-w-6xl px-6 py-24 sm:px-8 lg:py-28">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-gold)]">
                 What I Do
               </p>
-              <h2 className="mt-1 font-serif-editorial text-3xl font-medium sm:text-4xl">
+              <h2 className="mt-2 font-serif-editorial text-4xl font-medium sm:text-5xl">
                 Production <span className="italic text-[var(--accent-gold)]">Services</span>
               </h2>
             </div>
             <Link
               href="/studio"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
+              className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
             >
-              View Setup &amp; Services
+              Setup &amp; Details
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {services.slice(0, 4).map((svc) => (
-              <div key={svc.id} className="editorial-card flex flex-col justify-between p-6">
-                <div>
-                  <Sliders className="h-5 w-5 text-[var(--accent-gold)] mb-4" />
-                  <h3 className="font-serif-editorial text-xl font-medium text-[var(--text-primary)]">
+          <div className="grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
+            {services.slice(0, 4).map((svc, idx) => (
+              <div
+                key={svc.id}
+                className="border-t border-[var(--border-subtle)] pt-7 flex flex-col justify-between gap-5"
+              >
+                <div className="space-y-3">
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    0{idx + 1} · {svc.category}
+                  </span>
+                  <h3 className="font-serif-editorial text-3xl font-medium text-[var(--text-primary)]">
                     {svc.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
                     {svc.short_summary}
                   </p>
                 </div>
-                <div className="mt-6 border-t border-[var(--border-subtle)] pt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.14em]">
-                  <span className="text-[var(--text-muted)]">
-                    {svc.show_price && svc.price_label ? svc.price_label : svc.category}
-                  </span>
-                  <Link
-                    href={`/contact?service=${encodeURIComponent(svc.title)}`}
-                    className="text-[var(--accent-gold)] hover:underline"
-                  >
-                    Enquire →
-                  </Link>
-                </div>
+                <Link
+                  href={`/contact?service=${encodeURIComponent(svc.title)}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:underline"
+                >
+                  Enquire <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* 8. Bottom Collaboration CTA */}
+      {/* 8. Quiet Collaboration CTA */}
       {visibility.cta !== false && (
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="editorial-card relative overflow-hidden border-[var(--border-gold)] p-8 sm:p-12">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8 space-y-3">
-                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  {ctaSec?.subtitle || "COLLABORATIONS & OPPORTUNITIES"}
-                </div>
-                <h2 className="font-serif-editorial text-3xl font-medium sm:text-5xl">
-                  {ctaSec?.title || "Let’s craft something meaningful."}
-                </h2>
-                <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {ctaSec?.body_markdown ||
-                    "Open to collaborating with music directors, composers, production houses, and independent artists across film music, programming, piano performance, and arrangements."}
-                </p>
-              </div>
-              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF37] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+        <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-24 lg:py-32">
+          <div className="mx-auto max-w-3xl px-6 text-center space-y-7 sm:px-8">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--accent-gold)]">
+              {ctaSec?.subtitle || "COLLABORATIONS & INTERNSHIPS"}
+            </p>
+            <h2 className="font-serif-editorial text-4xl font-medium sm:text-6xl">
+              {ctaSec?.title || "Let’s craft something meaningful."}
+            </h2>
+            <p className="mx-auto max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              {ctaSec?.body_markdown ||
+                "Open to music production internships, collaborations, and studio opportunities."}
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF37] px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+              >
+                Get in Touch
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="flex flex-wrap justify-center gap-6 pt-4">
+              {socialLinks.slice(0, 3).map((s) => (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)] hover:text-[var(--accent-gold)]"
                 >
-                  Get in Touch
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {socialLinks.slice(0, 3).map((s) => (
-                    <a
-                      key={s.id}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[var(--accent-gold)]"
-                    >
-                      {s.platform}
-                    </a>
-                  ))}
-                </div>
-              </div>
+                  {s.platform}
+                </a>
+              ))}
             </div>
           </div>
         </section>

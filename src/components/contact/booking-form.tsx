@@ -99,7 +99,7 @@ export function BookingForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="editorial-card p-6 sm:p-8 space-y-5"
+      className="editorial-card p-8 sm:p-10 space-y-6"
     >
       {/* Hidden honeypot against automated bots */}
       <input

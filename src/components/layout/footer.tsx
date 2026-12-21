@@ -11,9 +11,9 @@ export function Footer({
   socialLinks: SocialLink[];
 }) {
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] pb-28 pt-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] pb-32 pt-24">
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5 space-y-4">
             <BrandMark wordmark={settings.wordmark_text} logoUrl={settings.logo_url} />
             <p className="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">

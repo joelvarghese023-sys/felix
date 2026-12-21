@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Moon, Shield, Sun, User, X, ArrowRight } from "lucide-react";
+import { Menu, Moon, Shield, Sun, User, X } from "lucide-react";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { useTheme } from "@/components/providers/theme-provider";
 import { cn } from "@/lib/utils";
@@ -34,13 +34,13 @@ export function Navbar({
 
   return (
     <header className="glass-surface sticky top-0 z-40 border-b border-[var(--border-subtle)]">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 sm:px-8 lg:px-10">
         <Link href="/" className="shrink-0" aria-label={`${wordmark} homepage`}>
           <BrandMark wordmark={wordmark} logoUrl={logoUrl} />
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-9">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
@@ -48,7 +48,7 @@ export function Navbar({
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "relative py-1 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors",
+                  "relative py-1 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors",
                   active
                     ? "text-[var(--accent-gold)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -64,7 +64,7 @@ export function Navbar({
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={toggleTheme}
@@ -77,15 +77,15 @@ export function Navbar({
           {userRole === "admin" ? (
             <Link
               href="/admin"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-gold)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-gold)] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
             >
               <Shield className="h-3.5 w-3.5" />
-              Studio Admin
+              Admin
             </Link>
           ) : userRole === "listener" ? (
             <Link
               href="/account"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] hover:border-[#D4AF37]"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-primary)] hover:border-[#D4AF37]"
             >
               <User className="h-3.5 w-3.5" />
               Account
@@ -93,19 +93,11 @@ export function Navbar({
           ) : (
             <Link
               href="/login"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:border-[#D4AF37] hover:text-[var(--text-primary)]"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:border-[#D4AF37] hover:text-[var(--text-primary)]"
             >
               Sign In
             </Link>
           )}
-
-          <Link
-            href="/contact"
-            className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-4.5 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-[#E8D6AE]"
-          >
-            Get in Touch
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
 
           <button
             type="button"

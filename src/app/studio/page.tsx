@@ -25,31 +25,31 @@ export default async function StudioServicesPage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 pb-28 space-y-20">
-      <div className="border-b border-[var(--border-subtle)] pb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 pb-32 space-y-24">
+      <div className="border-b border-[var(--border-subtle)] pb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-gold)]">
             Setup &amp; Specialisations
           </p>
-          <h1 className="mt-2 font-serif-editorial text-4xl font-medium sm:text-5xl">
+          <h1 className="mt-2 font-serif-editorial text-5xl font-medium sm:text-6xl">
             Studio &amp; <span className="italic text-[var(--accent-gold)]">Services</span>
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
             Film music production, MIDI programming, piano performance, and DAW workflows built around musical storytelling and emotion.
           </p>
         </div>
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
         >
           Discuss a Collaboration <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
 
       {/* Services Grid */}
-      <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-x-14 gap-y-12 md:grid-cols-2">
         {services.map((svc) => (
-          <article key={svc.id} className="editorial-card flex flex-col justify-between p-7">
+          <article key={svc.id} className="flex flex-col justify-between border-t border-[var(--border-subtle)] pt-8">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <Badge variant="gold">{svc.category}</Badge>
@@ -77,13 +77,13 @@ export default async function StudioServicesPage() {
               )}
             </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[var(--border-subtle)] pt-4">
-              <span className="text-xs font-medium text-[var(--text-primary)]">
+            <div className="mt-7 flex items-center justify-between pt-4">
+              <span className="text-xs text-[var(--text-muted)]">
                 {svc.show_price && svc.price_label ? svc.price_label : "Open for collaborations & projects"}
               </span>
               <Link
                 href={`/contact?service=${encodeURIComponent(svc.title)}`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:underline"
               >
                 Enquire <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -92,30 +92,30 @@ export default async function StudioServicesPage() {
         ))}
       </section>
 
-      {/* Software & Equipment Setup */}
-      <section className="space-y-8 border-t border-[var(--border-subtle)] pt-14">
+      {/* Software & Equipment Setup (Open Hairline List) */}
+      <section className="space-y-10 border-t border-[var(--border-subtle)] pt-20">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--accent-gold)]">
               Current Production Rig
             </p>
-            <h2 className="mt-2 font-serif-editorial text-3xl font-medium sm:text-4xl">
+            <h2 className="mt-2 font-serif-editorial text-4xl font-medium sm:text-5xl">
               Software &amp; <span className="italic text-[var(--accent-gold)]">Equipment</span>
             </h2>
           </div>
           <Cpu className="h-6 w-6 text-[var(--accent-gold)] hidden sm:block" />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-1 gap-x-14 sm:grid-cols-2 border-t border-[var(--border-subtle)]">
           {FELIX_STUDIO_SETUP.map((gear) => (
-            <div key={gear.category} className="editorial-card p-5 space-y-1.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)]">
+            <div key={gear.category} className="border-b border-[var(--border-subtle)] py-5 flex items-baseline justify-between gap-4">
+              <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--text-muted)]">
                 {gear.category}
-              </p>
-              <p className="text-sm font-medium text-[var(--text-primary)]">{gear.item}</p>
+              </dt>
+              <dd className="text-sm text-[var(--text-primary)] text-right">{gear.item}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       {/* Before-and-After Audio Comparison Section */}

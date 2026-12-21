@@ -8,8 +8,8 @@
     --text-primary: #0a0a0a;
     --text-secondary: #4a473f;
     --text-muted: #6e695c;
-    --border-subtle: rgba(10, 10, 10, 0.12);
-    --border-gold: rgba(158, 125, 29, 0.35);
+    --border-subtle: rgba(10, 10, 10, 0.08);
+    --border-gold: rgba(158, 125, 29, 0.30);
     --accent-gold: #9e7d1d;
     --accent-gold-bright: #d4af37;
     --accent-champagne: #e8d6ae;
@@ -27,8 +27,8 @@
     --text-primary: #f7f5ef;
     --text-secondary: #c9c3b4;
     --text-muted: #8c8678;
-    --border-subtle: rgba(255, 255, 255, 0.09);
-    --border-gold: rgba(212, 175, 55, 0.28);
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-gold: rgba(212, 175, 55, 0.24);
     --accent-gold: #d4af37;
     --accent-gold-bright: #e8d6ae;
     --accent-champagne: #e8d6ae;
