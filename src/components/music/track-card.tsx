@@ -66,12 +66,12 @@ export function TrackCard({
             type="button"
             onClick={() => playTrack(track, queue, sourceContext)}
             aria-label={isThisPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
-            className="flex h-10 w-10 shrink-0 items-center justify-center border border-[var(--border-gold)] bg-[var(--bg-subtle)] text-[var(--accent-gold)] hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-gold)] bg-[var(--bg-subtle)] text-[var(--accent-gold)] hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
           >
             {isThisPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
           </button>
 
-          <div className="h-11 w-11 shrink-0 overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
             {track.artworkUrl ? (
               <img
                 src={track.artworkUrl}
@@ -162,7 +162,7 @@ export function TrackCard({
             type="button"
             onClick={() => playTrack(track, queue, sourceContext)}
             aria-label={isThisPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
-            className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center bg-[#D4AF37] text-[#0A0A0A] shadow-lg transition-transform hover:scale-105 hover:bg-[#E8D6AE]"
+            className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#D4AF37] text-[#0A0A0A] shadow-lg transition-transform hover:scale-105 hover:bg-[#E8D6AE]"
           >
             {isThisPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
           </button>
@@ -231,25 +231,25 @@ function TrackActionMenu({
         <DropdownMenu.Content
           align="end"
           sideOffset={6}
-          className="z-50 min-w-[180px] border border-[var(--border-gold)] bg-[var(--bg-elevated)] p-1.5 shadow-2xl"
+          className="z-50 min-w-[180px] rounded-xl border border-[var(--border-gold)] bg-[var(--bg-elevated)] p-1.5 shadow-2xl"
         >
           <DropdownMenu.Item
             onSelect={onPlayNext}
-            className="flex cursor-pointer items-center gap-2 px-3 py-2 text-xs text-[var(--text-primary)] outline-none hover:bg-[#D4AF37]/15"
+            className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] outline-none hover:bg-[#D4AF37]/15"
           >
             <ListPlus className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
             Play Next
           </DropdownMenu.Item>
           <DropdownMenu.Item
             onSelect={onAddToQueue}
-            className="flex cursor-pointer items-center gap-2 px-3 py-2 text-xs text-[var(--text-primary)] outline-none hover:bg-[#D4AF37]/15"
+            className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] outline-none hover:bg-[#D4AF37]/15"
           >
             <ListPlus className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
             Add to Queue
           </DropdownMenu.Item>
           <DropdownMenu.Item
             onSelect={onShare}
-            className="flex cursor-pointer items-center gap-2 px-3 py-2 text-xs text-[var(--text-primary)] outline-none hover:bg-[#D4AF37]/15"
+            className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] outline-none hover:bg-[#D4AF37]/15"
           >
             <Share2 className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
             Copy Share Link
@@ -258,7 +258,7 @@ function TrackActionMenu({
           <DropdownMenu.Item asChild>
             <Link
               href={`/tracks/${track.slug}`}
-              className="flex cursor-pointer items-center px-3 py-2 text-xs text-[var(--accent-gold)] outline-none hover:bg-[#D4AF37]/15"
+              className="flex cursor-pointer items-center rounded-lg px-3 py-2 text-xs text-[var(--accent-gold)] outline-none hover:bg-[#D4AF37]/15"
             >
               View Track Details & Credits
             </Link>

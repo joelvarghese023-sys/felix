@@ -167,7 +167,7 @@ export function AudioComparisonPlayer({ comparison }: { comparison: AudioCompari
             type="button"
             onClick={() => setLoudnessMatched((v) => !v)}
             className={cn(
-              "inline-flex items-center gap-2 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors",
+              "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors",
               loudnessMatched
                 ? "border-[#D4AF37] bg-[#D4AF37]/15 text-[var(--accent-gold)]"
                 : "border-[var(--border-subtle)] text-[var(--text-secondary)]"
@@ -193,7 +193,7 @@ export function AudioComparisonPlayer({ comparison }: { comparison: AudioCompari
             onClick={handleTogglePlay}
             disabled={!beforeUrl && !afterUrl}
             aria-label={isPlaying ? "Pause comparison" : "Play comparison"}
-            className="flex h-12 w-12 items-center justify-center bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE] disabled:opacity-40"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE] disabled:opacity-40"
           >
             {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-0.5" />}
           </button>
@@ -201,13 +201,13 @@ export function AudioComparisonPlayer({ comparison }: { comparison: AudioCompari
           <div
             role="group"
             aria-label="A/B version switch"
-            className="inline-flex border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1"
+            className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1"
           >
             <button
               type="button"
               onClick={() => handleSwitchSide("before")}
               className={cn(
-                "px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors",
+                "rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors",
                 activeSide === "before"
                   ? "bg-[var(--text-primary)] text-[var(--bg-primary)]"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -219,7 +219,7 @@ export function AudioComparisonPlayer({ comparison }: { comparison: AudioCompari
               type="button"
               onClick={() => handleSwitchSide("after")}
               className={cn(
-                "px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors",
+                "rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors",
                 activeSide === "after"
                   ? "bg-[#D4AF37] text-[#0A0A0A]"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -254,7 +254,7 @@ export function AudioComparisonPlayer({ comparison }: { comparison: AudioCompari
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div
           className={cn(
-            "border p-4 transition-colors",
+            "rounded-2xl border p-4 transition-colors",
             activeSide === "before"
               ? "border-[var(--text-primary)] bg-[var(--bg-subtle)]"
               : "border-[var(--border-subtle)] opacity-65"
@@ -282,7 +282,7 @@ export function AudioComparisonPlayer({ comparison }: { comparison: AudioCompari
 
         <div
           className={cn(
-            "border p-4 transition-colors",
+            "rounded-2xl border p-4 transition-colors",
             activeSide === "after"
               ? "border-[#D4AF37] bg-[#D4AF37]/5"
               : "border-[var(--border-subtle)] opacity-65"

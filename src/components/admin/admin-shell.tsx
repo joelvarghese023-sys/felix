@@ -67,10 +67,10 @@ export function AdminShell({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "flex items-center gap-2.5 px-3 py-2 text-xs font-medium transition-colors border-l-2",
+                      "flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition-colors",
                       active
-                        ? "border-[#D4AF37] bg-[#D4AF37]/10 text-[var(--accent-gold)]"
-                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                        ? "bg-[#D4AF37]/15 text-[var(--accent-gold)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" />

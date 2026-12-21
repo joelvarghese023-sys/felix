@@ -50,7 +50,7 @@ export function Footer({
                   href={soc.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-[var(--border-subtle)] px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-[var(--text-secondary)] hover:border-[#D4AF37] hover:text-[var(--accent-gold)]"
+                  className="rounded-full border border-[var(--border-subtle)] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.12em] text-[var(--text-secondary)] hover:border-[#D4AF37] hover:text-[var(--accent-gold)]"
                 >
                   {soc.platform}
                 </a>

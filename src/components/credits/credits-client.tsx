@@ -46,7 +46,7 @@ export function CreditsClient({
             key={role}
             type="button"
             onClick={() => setSelectedRole(role)}
-            className={`border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+            className={`rounded-full border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
               selectedRole === role
                 ? "border-[#D4AF37] bg-[#D4AF37]/15 text-[var(--accent-gold)]"
                 : "border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -150,7 +150,7 @@ export function CreditsClient({
             credits.length === 0 ? (
               <Link
                 href="/music#explorations"
-                className="inline-flex items-center border border-[var(--border-gold)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
+                className="inline-flex items-center rounded-full border border-[var(--border-gold)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
               >
                 View Covers &amp; Studies →
               </Link>

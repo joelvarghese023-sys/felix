@@ -41,7 +41,7 @@ export default async function ReleasesPage({
             <Link
               key={t}
               href={t === "all" ? "/releases" : `/releases?type=${t}`}
-              className={`border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] ${
+              className={`rounded-full border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
                 (type || "all") === t
                   ? "border-[#D4AF37] bg-[#D4AF37]/15 text-[var(--accent-gold)]"
                   : "border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"

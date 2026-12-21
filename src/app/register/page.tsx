@@ -58,7 +58,7 @@ export default function RegisterPage() {
           </p>
           <Link
             href="/login"
-            className="inline-block border border-[var(--border-gold)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)]"
+            className="inline-block rounded-full border border-[var(--border-gold)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)]"
           >
             Return to Sign In
           </Link>
@@ -81,7 +81,7 @@ export default function RegisterPage() {
         </div>
 
         {error && (
-          <div role="alert" className="border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-400">
+          <div role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-400">
             {error}
           </div>
         )}

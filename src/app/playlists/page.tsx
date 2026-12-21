@@ -28,7 +28,7 @@ export default async function PlaylistsPage() {
         </div>
         <Link
           href="/account"
-          className="border border-[var(--border-gold)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
+          className="rounded-full border border-[var(--border-gold)] px-4.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
         >
           Manage Personal Playlists →
         </Link>

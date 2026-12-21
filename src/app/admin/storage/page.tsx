@@ -105,9 +105,9 @@ export default function AdminStoragePage() {
             {formatBytes(summary.remainingBytes)} remaining ({summary.usedPct.toFixed(1)}%)
           </span>
         </div>
-        <div className="h-2.5 w-full bg-[var(--border-subtle)]">
+        <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--border-subtle)]">
           <div
-            className={`h-full transition-all ${summary.isWarning ? "bg-amber-400" : "bg-[#D4AF37]"}`}
+            className={`h-full rounded-full transition-all ${summary.isWarning ? "bg-amber-400" : "bg-[#D4AF37]"}`}
             style={{ width: `${summary.usedPct}%` }}
           />
         </div>

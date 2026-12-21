@@ -73,13 +73,13 @@ export function GlobalPlayerBar() {
       <div
         role="region"
         aria-label="Mini audio player"
-        className="glass-surface fixed bottom-4 right-4 z-50 flex items-center gap-3 border border-[var(--border-gold)] px-3.5 py-2.5 shadow-2xl"
+        className="glass-surface fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-2xl border border-[var(--border-gold)] px-3.5 py-2.5 shadow-2xl"
       >
         <button
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? "Pause" : "Play"}
-          className="flex h-9 w-9 items-center justify-center bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
         >
           {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
         </button>
@@ -123,7 +123,7 @@ export function GlobalPlayerBar() {
               <button
                 type="button"
                 onClick={() => setQueueOpen((q) => !q)}
-                className="border border-white/15 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] hover:border-[#D4AF37]"
+                className="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] hover:border-[#D4AF37]"
               >
                 Queue ({queue.length})
               </button>
@@ -131,7 +131,7 @@ export function GlobalPlayerBar() {
                 type="button"
                 onClick={() => setPresentation("bar")}
                 aria-label="Minimize player"
-                className="border border-white/15 p-2 hover:border-[#D4AF37]"
+                className="rounded-full border border-white/15 p-2 hover:border-[#D4AF37]"
               >
                 <Minimize2 className="h-4 w-4" />
               </button>
@@ -140,7 +140,7 @@ export function GlobalPlayerBar() {
 
           <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-8 px-6 py-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="relative aspect-square w-full max-w-sm overflow-hidden border border-[#D4AF37]/30 bg-[#191919] shadow-2xl">
+              <div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-[#D4AF37]/30 bg-[#191919] shadow-2xl">
                 {currentTrack.artworkUrl ? (
                   <img
                     src={currentTrack.artworkUrl}
@@ -170,7 +170,7 @@ export function GlobalPlayerBar() {
             <div className="lg:col-span-7 flex flex-col gap-6">
               <AudioVisualizer height={240} />
 
-              <div className="border border-white/10 bg-[#141414] p-5">
+              <div className="rounded-2xl border border-white/10 bg-[#141414] p-5">
                 <InteractiveWaveform
                   peaks={currentTrack.waveformPeaks}
                   audioUrl={currentTrack.streamUrl}
@@ -210,7 +210,7 @@ export function GlobalPlayerBar() {
                   type="button"
                   onClick={togglePlay}
                   aria-label={isPlaying ? "Pause" : "Play"}
-                  className="flex h-14 w-14 items-center justify-center bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+                  className="flex h-14 w-14 items-center justify-center rounded-full bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
                 >
                   {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6 ml-0.5" />}
                 </button>
@@ -247,7 +247,7 @@ export function GlobalPlayerBar() {
       {queueOpen && (
         <aside
           aria-label="Playback queue"
-          className="glass-surface fixed bottom-[78px] right-4 z-[75] max-h-[65vh] w-[calc(100vw-2rem)] max-w-md overflow-y-auto border border-[var(--border-gold)] p-4 shadow-2xl"
+          className="glass-surface fixed bottom-[78px] right-4 z-[75] max-h-[65vh] w-[calc(100vw-2rem)] max-w-md overflow-y-auto rounded-2xl border border-[var(--border-gold)] p-4 shadow-2xl"
         >
           <div className="mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)]">
@@ -277,7 +277,7 @@ export function GlobalPlayerBar() {
               <li
                 key={`${item.id}-${idx}`}
                 className={cn(
-                  "flex items-center justify-between gap-2 border px-3 py-2 text-xs",
+                  "flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs",
                   idx === currentIndex
                     ? "border-[#D4AF37]/60 bg-[#D4AF37]/10"
                     : "border-transparent hover:border-[var(--border-subtle)]"
@@ -349,7 +349,7 @@ export function GlobalPlayerBar() {
           className="h-1.5 w-full cursor-pointer bg-[var(--border-subtle)]"
         >
           <div
-            className="h-full bg-[#D4AF37] transition-[width] duration-150"
+            className="h-full rounded-r-full bg-[#D4AF37] transition-[width] duration-150"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -357,7 +357,7 @@ export function GlobalPlayerBar() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
           {/* Left: Track Info */}
           <div className="flex min-w-0 flex-1 items-center gap-3">
-            <div className="h-11 w-11 shrink-0 overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
               {currentTrack.artworkUrl ? (
                 <img
                   src={currentTrack.artworkUrl}
@@ -422,7 +422,7 @@ export function GlobalPlayerBar() {
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? "Pause playback" : "Start playback"}
-              className="flex h-10 w-10 items-center justify-center bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
             >
               {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
             </button>

@@ -80,7 +80,7 @@ export function BookingForm({
   if (submittedId) {
     return (
       <div className="editorial-card border-[#D4AF37] p-8 sm:p-10 text-center space-y-4">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#D4AF37] text-[#D4AF37]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#D4AF37] text-[#D4AF37]">
           <CheckCircle2 className="h-7 w-7" />
         </div>
         <h2 className="font-serif-editorial text-3xl font-medium">Enquiry Received</h2>
@@ -112,7 +112,7 @@ export function BookingForm({
       />
 
       {serverError && (
-        <div role="alert" className="border border-red-500/50 bg-red-500/10 p-3.5 text-xs text-red-400">
+        <div role="alert" className="rounded-xl border border-red-500/50 bg-red-500/10 p-3.5 text-xs text-red-400">
           {serverError}
         </div>
       )}
@@ -149,7 +149,7 @@ export function BookingForm({
           <select
             id="service_required"
             {...register("service_required")}
-            className="flex h-10 w-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[#D4AF37] focus:outline-none"
+            className="flex h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[#D4AF37] focus:outline-none"
           >
             {services.map((s) => (
               <option key={s.id} value={s.title}>

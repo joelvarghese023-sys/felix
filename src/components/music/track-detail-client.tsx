@@ -64,7 +64,7 @@ export function TrackDetailClient({
     <div className="space-y-16">
       <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-5">
-          <div className="aspect-square w-full overflow-hidden border border-[var(--border-gold)] bg-[var(--bg-elevated)] shadow-2xl">
+          <div className="aspect-square w-full overflow-hidden rounded-3xl border border-[var(--border-gold)] bg-[var(--bg-elevated)] shadow-2xl">
             {track.artwork_url || track.album?.cover_image_url ? (
               <img
                 src={track.artwork_url || track.album?.cover_image_url || ""}

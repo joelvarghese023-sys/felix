@@ -63,7 +63,7 @@ export function SelectedWorksColumns({
   return (
     <div className="space-y-6">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
         <div className="flex flex-wrap items-center gap-3">
           {playableQueue.length > 0 && (
             <Button
@@ -79,7 +79,7 @@ export function SelectedWorksColumns({
               href={driveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-[var(--border-gold)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-gold)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
             >
               Google Drive Portfolio
               <ExternalLink className="h-3 w-3" />
@@ -87,12 +87,12 @@ export function SelectedWorksColumns({
           )}
         </div>
 
-        <div className="flex items-center border border-[var(--border-subtle)]" role="group" aria-label="Portfolio layout toggle">
+        <div className="flex items-center rounded-full border border-[var(--border-subtle)] p-0.5" role="group" aria-label="Portfolio layout toggle">
           <button
             type="button"
             onClick={() => setView("columns")}
             className={cn(
-              "inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]",
+              "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors",
               view === "columns"
                 ? "bg-[#D4AF37]/15 text-[var(--accent-gold)]"
                 : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -104,7 +104,7 @@ export function SelectedWorksColumns({
             type="button"
             onClick={() => setView("table")}
             className={cn(
-              "inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]",
+              "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors",
               view === "table"
                 ? "bg-[#D4AF37]/15 text-[var(--accent-gold)]"
                 : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -116,7 +116,7 @@ export function SelectedWorksColumns({
       </div>
 
       {portfolioNote && (
-        <p className="border-l-2 border-[#D4AF37] bg-[var(--bg-elevated)] px-5 py-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+        <p className="rounded-xl border border-[var(--border-subtle)] border-l-4 border-l-[#D4AF37] bg-[var(--bg-elevated)] px-5 py-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
           <strong className="text-[var(--text-primary)]">Portfolio Note:</strong> {portfolioNote}
         </p>
       )}
@@ -168,7 +168,7 @@ export function SelectedWorksColumns({
 
                   {/* Interactive Waveform + Play Button */}
                   {playable ? (
-                    <div className="space-y-2 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
+                    <div className="space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
                       <div className="flex items-center gap-3">
                         <button
                           type="button"
@@ -176,7 +176,7 @@ export function SelectedWorksColumns({
                           aria-label={
                             isThisPlaying ? `Pause ${item.title}` : `Play ${item.title}`
                           }
-                          className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
                         >
                           {isThisPlaying ? (
                             <Pause className="h-4 w-4" />
@@ -200,7 +200,7 @@ export function SelectedWorksColumns({
                       </div>
                     </div>
                   ) : (
-                    <div className="border border-dashed border-[var(--border-subtle)] p-3 text-[11px] text-[var(--text-muted)]">
+                    <div className="rounded-xl border border-dashed border-[var(--border-subtle)] p-3 text-[11px] text-[var(--text-muted)]">
                       Audio file not uploaded yet — add MP3/WAV to activate playback and FFmpeg analysis.
                     </div>
                   )}
@@ -220,17 +220,17 @@ export function SelectedWorksColumns({
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 font-mono text-center">
-                      <div className="border border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-1.5">
+                      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-1.5">
                         <p className="text-[9px] uppercase text-[var(--text-muted)]">Loudness</p>
                         <p className="font-medium text-[var(--text-primary)]">{a.lufs} LUFS</p>
                       </div>
-                      <div className="border border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-1.5">
+                      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-1.5">
                         <p className="text-[9px] uppercase text-[var(--text-muted)]">Dynamics</p>
                         <p className="font-medium text-[var(--text-primary)]">{a.lra} LU</p>
                       </div>
                       <div
                         className={cn(
-                          "border py-1.5",
+                          "rounded-xl border py-1.5",
                           a.truePeakDb > 0
                             ? "border-amber-500/60 bg-amber-500/10"
                             : "border-[var(--border-subtle)] bg-[var(--bg-subtle)]"
@@ -315,7 +315,7 @@ export function SelectedWorksColumns({
                           aria-label={
                             isThisPlaying ? `Pause ${item.title}` : `Play ${item.title}`
                           }
-                          className="flex h-8 w-8 items-center justify-center bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+                          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D4AF37] text-[#0A0A0A] hover:bg-[#E8D6AE]"
                         >
                           {isThisPlaying ? (
                             <Pause className="h-3.5 w-3.5" />

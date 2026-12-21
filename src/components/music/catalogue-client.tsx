@@ -160,7 +160,7 @@ export function CatalogueClient({
               setPage(1);
             }}
             aria-label="Filter by genre"
-            className="md:col-span-2 h-10 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs text-[var(--text-primary)]"
+            className="md:col-span-2 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs text-[var(--text-primary)]"
           >
             <option value="all">All Genres</option>
             {genres.map((g) => (
@@ -177,7 +177,7 @@ export function CatalogueClient({
               setPage(1);
             }}
             aria-label="Filter by mood"
-            className="md:col-span-2 h-10 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs text-[var(--text-primary)]"
+            className="md:col-span-2 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs text-[var(--text-primary)]"
           >
             <option value="all">All Moods</option>
             {moods.map((m) => (
@@ -194,7 +194,7 @@ export function CatalogueClient({
               setPage(1);
             }}
             aria-label="Filter by release year"
-            className="md:col-span-1 h-10 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 text-xs text-[var(--text-primary)]"
+            className="md:col-span-1 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 text-xs text-[var(--text-primary)]"
           >
             <option value="all">Year</option>
             {years.map((y) => (
@@ -208,7 +208,7 @@ export function CatalogueClient({
             value={sort}
             onChange={(e) => setSort(e.target.value as typeof sort)}
             aria-label="Sort tracks"
-            className="md:col-span-2 h-10 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs text-[var(--text-primary)]"
+            className="md:col-span-2 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs text-[var(--text-primary)]"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -232,13 +232,13 @@ export function CatalogueClient({
                 <Play className="h-3.5 w-3.5" /> Play Filtered
               </Button>
             )}
-            <div className="flex border border-[var(--border-subtle)]">
+            <div className="flex rounded-full border border-[var(--border-subtle)] p-0.5">
               <button
                 type="button"
                 onClick={() => setView("grid")}
                 aria-label="Grid view"
                 className={cn(
-                  "p-2",
+                  "rounded-full p-2",
                   view === "grid"
                     ? "bg-[#D4AF37]/15 text-[var(--accent-gold)]"
                     : "text-[var(--text-muted)]"
@@ -251,7 +251,7 @@ export function CatalogueClient({
                 onClick={() => setView("list")}
                 aria-label="List view"
                 className={cn(
-                  "p-2",
+                  "rounded-full p-2",
                   view === "list"
                     ? "bg-[#D4AF37]/15 text-[var(--accent-gold)]"
                     : "text-[var(--text-muted)]"

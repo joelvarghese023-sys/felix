@@ -40,7 +40,7 @@ export default async function StudioServicesPage() {
         </div>
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 bg-[#D4AF37] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
         >
           Discuss a Collaboration <ArrowRight className="h-4 w-4" />
         </Link>

@@ -48,7 +48,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             role={t.type === "error" ? "alert" : "status"}
-            className="pointer-events-auto glass-surface flex items-start gap-3 border border-[var(--border-gold)] p-4 shadow-2xl"
+            className="pointer-events-auto glass-surface flex items-start gap-3 rounded-2xl border border-[var(--border-gold)] p-4 shadow-2xl"
           >
             <div className="mt-0.5 shrink-0">
               {t.type === "success" && <CheckCircle2 className="h-4 w-4 text-[#D4AF37]" />}

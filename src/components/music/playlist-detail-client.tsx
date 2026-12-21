@@ -22,7 +22,7 @@ export function PlaylistDetailClient({
     <div className="space-y-10">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-4">
-          <div className="aspect-square overflow-hidden border border-[var(--border-gold)] bg-[#141414]">
+          <div className="aspect-square overflow-hidden rounded-3xl border border-[var(--border-gold)] bg-[#141414]">
             {playlist.cover_image_url ? (
               <img
                 src={playlist.cover_image_url}

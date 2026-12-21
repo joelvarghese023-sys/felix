@@ -289,8 +289,8 @@ export function AudioVisualizer({
     <div
       ref={wrapperRef}
       className={cn(
-        "relative border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4",
-        isFullscreen && "flex flex-col justify-between bg-[#0A0A0A] p-8",
+        "relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4",
+        isFullscreen && "flex flex-col justify-between rounded-none bg-[#0A0A0A] p-8",
         className
       )}
     >
@@ -303,7 +303,7 @@ export function AudioVisualizer({
                 type="button"
                 onClick={() => setVisualizerMode(m.id)}
                 className={cn(
-                  "px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors border",
+                  "rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors",
                   visualizerMode === m.id
                     ? "border-[#D4AF37] bg-[#D4AF37]/15 text-[var(--accent-gold)]"
                     : "border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -334,7 +334,7 @@ export function AudioVisualizer({
               type="button"
               onClick={toggleFullscreen}
               aria-label={isFullscreen ? "Exit fullscreen visualizer" : "Enter fullscreen visualizer"}
-              className="border border-[var(--border-subtle)] p-1.5 text-[var(--text-secondary)] hover:border-[#D4AF37] hover:text-[var(--accent-gold)]"
+              className="rounded-full border border-[var(--border-subtle)] p-1.5 text-[var(--text-secondary)] hover:border-[#D4AF37] hover:text-[var(--accent-gold)]"
             >
               {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             </button>
@@ -353,7 +353,7 @@ export function AudioVisualizer({
           </div>
         )}
         {reducedMotion && (
-          <div className="pointer-events-none absolute bottom-2 right-2 flex items-center gap-1.5 bg-[var(--bg-primary)]/80 px-2 py-1 text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+          <div className="pointer-events-none absolute bottom-2 right-2 flex items-center gap-1.5 rounded-full bg-[var(--bg-primary)]/80 px-3 py-1 text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
             <Sparkles className="h-3 w-3 text-[var(--accent-gold)]" />
             Reduced Motion Active
           </div>

@@ -56,7 +56,7 @@ export function Navbar({
               >
                 {link.label}
                 {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4AF37]" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] rounded-full bg-[#D4AF37]" />
                 )}
               </Link>
             );
@@ -69,7 +69,7 @@ export function Navbar({
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex h-9 w-9 items-center justify-center border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[#D4AF37] hover:text-[var(--accent-gold)]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:border-[#D4AF37] hover:text-[var(--accent-gold)]"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -77,7 +77,7 @@ export function Navbar({
           {userRole === "admin" ? (
             <Link
               href="/admin"
-              className="hidden sm:inline-flex items-center gap-1.5 border border-[var(--border-gold)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-gold)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
             >
               <Shield className="h-3.5 w-3.5" />
               Studio Admin
@@ -85,7 +85,7 @@ export function Navbar({
           ) : userRole === "listener" ? (
             <Link
               href="/account"
-              className="hidden sm:inline-flex items-center gap-1.5 border border-[var(--border-subtle)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] hover:border-[#D4AF37]"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] hover:border-[#D4AF37]"
             >
               <User className="h-3.5 w-3.5" />
               Account
@@ -93,7 +93,7 @@ export function Navbar({
           ) : (
             <Link
               href="/login"
-              className="hidden sm:inline-flex items-center gap-1.5 border border-[var(--border-subtle)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:border-[#D4AF37] hover:text-[var(--text-primary)]"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:border-[#D4AF37] hover:text-[var(--text-primary)]"
             >
               Sign In
             </Link>
@@ -101,7 +101,7 @@ export function Navbar({
 
           <Link
             href="/contact"
-            className="hidden md:inline-flex items-center gap-2 bg-[#D4AF37] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-[#E8D6AE]"
+            className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-4.5 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-[#E8D6AE]"
           >
             Get in Touch
             <ArrowRight className="h-3.5 w-3.5" />
@@ -112,7 +112,7 @@ export function Navbar({
             onClick={() => setMobileOpen((o) => !o)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center border border-[var(--border-subtle)] text-[var(--text-primary)] lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -168,7 +168,7 @@ export function Navbar({
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center gap-2 bg-[#D4AF37] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF37] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A]"
               >
                 Get in Touch
               </Link>

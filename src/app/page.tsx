@@ -83,14 +83,14 @@ export default async function HomePage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/music"
-                  className="inline-flex items-center gap-2.5 bg-[#D4AF37] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:bg-[#E8D6AE]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#D4AF37] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:bg-[#E8D6AE]"
                 >
                   <Headphones className="h-4 w-4" />
                   Listen to Music
                 </Link>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2.5 border border-[var(--border-gold)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)] transition-colors hover:bg-[#D4AF37]/10"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-gold)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)] transition-colors hover:bg-[#D4AF37]/10"
                 >
                   Explore My Work
                   <ArrowRight className="h-4 w-4 text-[var(--accent-gold)]" />
@@ -112,7 +112,7 @@ export default async function HomePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[var(--border-gold)] bg-[#141414]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-[var(--border-gold)] bg-[#141414]">
                 {settings.hero_image_url || settings.profile_image_url ? (
                   <img
                     src={settings.hero_image_url || settings.profile_image_url || ""}
@@ -126,7 +126,7 @@ export default async function HomePage() {
                       <span>{settings.wordmark_text}</span>
                     </div>
                     <div className="my-auto flex flex-col items-center gap-4">
-                      <div className="flex h-24 w-24 items-center justify-center border border-[#D4AF37]/50">
+                      <div className="flex h-24 w-24 items-center justify-center rounded-2xl border border-[#D4AF37]/50">
                         <AudioWaveform className="h-10 w-10 text-[#D4AF37]" />
                       </div>
                       <p className="font-serif-editorial text-3xl text-[#E8D6AE]">
@@ -192,7 +192,7 @@ export default async function HomePage() {
                 showAnalysis={true}
                 defaultView="columns"
               />
-              <div className="flex flex-wrap items-center justify-between gap-4 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-4 text-xs text-[var(--text-secondary)]">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-4 text-xs text-[var(--text-secondary)]">
                 <span>
                   Covers, arrangements, and learning studies are clearly distinguished from official releases and professional credits.
                 </span>
@@ -472,7 +472,7 @@ export default async function HomePage() {
               <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 bg-[#D4AF37] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF37] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
                 >
                   Get in Touch
                   <ArrowRight className="h-4 w-4" />

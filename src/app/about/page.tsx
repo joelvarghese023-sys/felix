@@ -55,7 +55,7 @@ export default async function AboutPage() {
       {/* Intro Split */}
       <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center border-b border-[var(--border-subtle)] pb-14">
         <div className="lg:col-span-5">
-          <div className="aspect-[4/5] overflow-hidden border border-[var(--border-gold)] bg-[#141414]">
+          <div className="aspect-[4/5] overflow-hidden rounded-3xl border border-[var(--border-gold)] bg-[#141414]">
             {settings.profile_image_url || settings.hero_image_url ? (
               <img
                 src={settings.profile_image_url || settings.hero_image_url || ""}
@@ -113,13 +113,13 @@ export default async function AboutPage() {
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href="/music"
-              className="bg-[#D4AF37] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
+              className="rounded-full bg-[#D4AF37] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
             >
               Listen to Music
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 border border-[var(--border-gold)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)] hover:bg-[#D4AF37]/10"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-gold)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)] hover:bg-[#D4AF37]/10"
             >
               Connect &amp; Collaborate <ArrowRight className="h-4 w-4 text-[var(--accent-gold)]" />
             </Link>
@@ -127,7 +127,7 @@ export default async function AboutPage() {
               href={FELIX_CONTACT.portfolioDriveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-[var(--border-subtle)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:border-[var(--border-gold)]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:border-[var(--border-gold)]"
             >
               Google Drive Portfolio <ExternalLink className="h-3.5 w-3.5" />
             </a>
@@ -190,7 +190,7 @@ export default async function AboutPage() {
             {FELIX_SKILLS.map((skill, idx) => (
               <li
                 key={skill}
-                className="flex items-start gap-2.5 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5"
+                className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5"
               >
                 <span className="font-mono text-[11px] text-[var(--accent-gold)] mt-0.5">
                   {String(idx + 1).padStart(2, "0")}
@@ -212,7 +212,7 @@ export default async function AboutPage() {
             {FELIX_AREAS_OF_INTEREST.map((area, idx) => (
               <li
                 key={area}
-                className="flex items-start gap-2.5 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5"
+                className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5"
               >
                 <span className="font-mono text-[11px] text-[var(--accent-gold)] mt-0.5">
                   {String(idx + 1).padStart(2, "0")}
@@ -338,7 +338,7 @@ export default async function AboutPage() {
               href={soc.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-[var(--border-gold)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
+              className="rounded-full border border-[var(--border-gold)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:bg-[#D4AF37]/10"
             >
               {soc.label}
             </a>
