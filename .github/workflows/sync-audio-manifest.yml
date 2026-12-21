@@ -1,0 +1,122 @@
+name: Sync Audio Manifest from GitHub Release
+
+on:
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag containing audio assets"
+        required: false
+        default: "audio-assets"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Update src/lib/data/audio-manifest.json from Release assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || github.event.inputs.tag || 'audio-assets' }}
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from "node:fs";
+          import path from "node:path";
+
+          const manifestPath = "src/lib/data/audio-manifest.json";
+          const audioExts = new Set([".mp3", ".m4a", ".aac", ".wav", ".flac", ".ogg"]);
+          const slugOverrides = {
+            "01-innalekalil.mp3": "innalekalil",
+            "02-ee-angaadi-kavalayil.mp3": "ee-angaadi-kavalayil",
+            "03-theru-there.mp3": "theru-there",
+            "04-thodakkam-mangalyam.mp3": "thodakkam-mangalyam",
+            "05-ee-khalbitha.mp3": "ee-khalbita",
+            "05-ee-khalbita.mp3": "ee-khalbita",
+          };
+          const titleOverrides = {
+            innalekalil: "Innalekalil",
+            "ee-angaadi-kavalayil": "Ee Angaadi Kavalayil",
+            "theru-there": "Theru There",
+            "thodakkam-mangalyam": "Thodakkam Mangalyam",
+            "ee-khalbita": "Ee Khalbita",
+          };
+
+          const repo = process.env.REPO;
+          const tag = process.env.RELEASE_TAG;
+          const token = process.env.GITHUB_TOKEN;
+
+          const res = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`, {
+            headers: {
+              Accept: "application/vnd.github+json",
+              Authorization: `Bearer ${token}`,
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "musicbyfelix-sync-action",
+            },
+          });
+          if (!res.ok) {
+            console.error(`Release '${tag}' not found (${res.status}). Skipping.`);
+            process.exit(0);
+          }
+
+          const release = await res.json();
+          const manifest = fs.existsSync(manifestPath)
+            ? JSON.parse(fs.readFileSync(manifestPath, "utf8"))
+            : { repo, releaseTag: tag, tracks: {} };
+
+          for (const asset of release.assets || []) {
+            const ext = path.extname(asset.name).toLowerCase();
+            if (!audioExts.has(ext)) continue;
+
+            const slug = slugOverrides[asset.name.toLowerCase()] ||
+              path.basename(asset.name, ext).toLowerCase().replace(/^\d+[-_\s]*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+            const prev = manifest.tracks[slug] || {};
+            const mime =
+              ext === ".wav" ? "audio/wav" :
+              ext === ".flac" ? "audio/flac" :
+              ext === ".m4a" ? "audio/mp4" :
+              ext === ".aac" ? "audio/aac" :
+              ext === ".ogg" ? "audio/ogg" : "audio/mpeg";
+
+            manifest.tracks[slug] = {
+              fileName: asset.name,
+              title: prev.title || titleOverrides[slug] || slug.split("-").map((w) => w ? w[0].toUpperCase() + w.slice(1) : "").join(" "),
+              mimeType: mime,
+              sizeBytes: asset.size,
+              durationSeconds: prev.durationSeconds ?? 0,
+              sha256: prev.sha256 ?? null,
+              localPath: prev.localPath || `/audio/${asset.name}`,
+              githubAssetId: asset.id,
+              githubAssetUrl: asset.browser_download_url,
+              waveformPeaks: prev.waveformPeaks ?? null,
+            };
+          }
+
+          manifest.repo = repo;
+          manifest.releaseTag = tag;
+          manifest.updatedAt = new Date().toISOString();
+          fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+          EOF
+
+      - name: Commit updated manifest if changed
+        run: |
+          if ! git diff --quiet src/lib/data/audio-manifest.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/lib/data/audio-manifest.json
+            git commit -m "chore: sync audio-manifest.json from GitHub Release"
+            git push
+          else
+            echo "No manifest changes."
+          fi

@@ -40,6 +40,10 @@ export function getServerEnv() {
     enquiryNotificationTo: process.env.ENQUIRY_NOTIFICATION_TO || "",
     enquiryNotificationFrom:
       process.env.ENQUIRY_NOTIFICATION_FROM || "noreply@musicbyfelix.example",
+    // Optional GitHub Releases audio library integration (SERVER-ONLY token)
+    githubAudioRepo: process.env.GITHUB_AUDIO_REPO || "joelvarghese023-sys/felix",
+    githubAudioTag: process.env.GITHUB_AUDIO_TAG || "audio-assets",
+    githubAudioToken: process.env.GITHUB_AUDIO_TOKEN || "",
   };
 }
 

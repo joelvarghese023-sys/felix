@@ -1,5 +1,6 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import felixPeaks from "@/lib/data/felix-peaks.json";
+import audioManifestRaw from "@/lib/data/audio-manifest.json";
 import type {
   Album,
   ArtistSettings,
@@ -12,6 +13,47 @@ import type {
   Track,
   WebsiteSection,
 } from "@/types/database";
+
+interface ManifestTrackEntry {
+  fileName: string;
+  title: string;
+  mimeType?: string;
+  sizeBytes?: number;
+  durationSeconds?: number;
+  sha256?: string | null;
+  localPath?: string | null;
+  githubAssetId?: number | null;
+  githubAssetUrl?: string | null;
+  waveformPeaks?: number[] | null;
+}
+
+const AUDIO_MANIFEST_TRACKS = (
+  (audioManifestRaw as { tracks?: Record<string, ManifestTrackEntry> }).tracks || {}
+);
+
+function resolveManifestStream(slug: string, fallbackLocalPath: string | null): string | null {
+  const entry = AUDIO_MANIFEST_TRACKS[slug];
+  if (entry && (entry.githubAssetId || entry.githubAssetUrl)) {
+    return `/api/github-audio/${slug}`;
+  }
+  return entry?.localPath || fallbackLocalPath;
+}
+
+function resolveManifestPeaks(slug: string, peakKey: string): number[] | null {
+  const entry = AUDIO_MANIFEST_TRACKS[slug];
+  if (entry?.waveformPeaks && entry.waveformPeaks.length > 0) {
+    return entry.waveformPeaks;
+  }
+  return PEAKS_MAP[peakKey] || null;
+}
+
+function resolveManifestDuration(slug: string, fallbackSeconds: number): number {
+  const entry = AUDIO_MANIFEST_TRACKS[slug];
+  if (entry?.durationSeconds && entry.durationSeconds > 0) {
+    return entry.durationSeconds;
+  }
+  return fallbackSeconds;
+}
 
 export interface SelectedWorkAnalysis {
   bitrateKbps: number;
@@ -140,9 +182,9 @@ export const FELIX_SELECTED_WORKS: SelectedWorkItem[] = [
     category: "Cover / Arrangement",
     style: "Malayalam · Instrumental Re-Production",
     note: "An early project where I began developing my understanding of instrumental programming, basic arrangement and production workflow.",
-    durationSeconds: 197.15,
-    streamUrl: "/audio/01-innalekalil.mp3",
-    waveformPeaks: PEAKS_MAP["innalekalil"] || null,
+    durationSeconds: resolveManifestDuration("innalekalil", 197.15),
+    streamUrl: resolveManifestStream("innalekalil", "/audio/01-innalekalil.mp3"),
+    waveformPeaks: resolveManifestPeaks("innalekalil", "innalekalil"),
     analysis: {
       bitrateKbps: 160,
       sampleRateHz: 44100,
@@ -168,9 +210,9 @@ export const FELIX_SELECTED_WORKS: SelectedWorkItem[] = [
     category: "Cover / Arrangement",
     style: "Malayalam · Instrumental Re-Production",
     note: "Developed a better understanding of selecting appropriate sounds and applying them within a song arrangement, moving toward more intentional production.",
-    durationSeconds: 0,
-    streamUrl: null,
-    waveformPeaks: null,
+    durationSeconds: resolveManifestDuration("ee-angaadi-kavalayil", 0),
+    streamUrl: resolveManifestStream("ee-angaadi-kavalayil", null),
+    waveformPeaks: resolveManifestPeaks("ee-angaadi-kavalayil", "ee-angaadi-kavalayil"),
     analysis: null,
   },
   {
@@ -182,9 +224,9 @@ export const FELIX_SELECTED_WORKS: SelectedWorkItem[] = [
     category: "Cover / Arrangement",
     style: "Malayalam · Instrumental Re-Production",
     note: "Explored VST instruments, virtual sounds and programming techniques to build and shape the instrumental arrangement.",
-    durationSeconds: 244.43,
-    streamUrl: "/audio/03-theru-there.mp3",
-    waveformPeaks: PEAKS_MAP["theru-there"] || null,
+    durationSeconds: resolveManifestDuration("theru-there", 244.43),
+    streamUrl: resolveManifestStream("theru-there", "/audio/03-theru-there.mp3"),
+    waveformPeaks: resolveManifestPeaks("theru-there", "theru-there"),
     analysis: {
       bitrateKbps: 160,
       sampleRateHz: 44100,
@@ -210,9 +252,9 @@ export const FELIX_SELECTED_WORKS: SelectedWorkItem[] = [
     category: "Cover / Arrangement",
     style: "Malayalam · Rhythm & Programming",
     note: "Explored incorporating Indian rhythmic elements into contemporary production and integrating them with programmed instruments and modern arrangements.",
-    durationSeconds: 233.69,
-    streamUrl: "/audio/04-thodakkam-mangalyam.mp3",
-    waveformPeaks: PEAKS_MAP["thodakkam-mangalyam"] || null,
+    durationSeconds: resolveManifestDuration("thodakkam-mangalyam", 233.69),
+    streamUrl: resolveManifestStream("thodakkam-mangalyam", "/audio/04-thodakkam-mangalyam.mp3"),
+    waveformPeaks: resolveManifestPeaks("thodakkam-mangalyam", "thodakkam-mangalyam"),
     analysis: {
       bitrateKbps: 160,
       sampleRateHz: 44100,
@@ -238,9 +280,9 @@ export const FELIX_SELECTED_WORKS: SelectedWorkItem[] = [
     category: "Cover / Arrangement",
     style: "Malayalam · Guitarist Collaboration",
     note: "Combined my learning in sound selection, VSTs, MIDI programming, arrangement and Indian rhythmic elements. This was also my first experience collaborating with a guitarist and incorporating a recorded guitar performance into the production.",
-    durationSeconds: 246.62,
-    streamUrl: "/audio/05-ee-khalbitha.mp3",
-    waveformPeaks: PEAKS_MAP["ee-khalbitha"] || null,
+    durationSeconds: resolveManifestDuration("ee-khalbita", 246.62),
+    streamUrl: resolveManifestStream("ee-khalbita", "/audio/05-ee-khalbitha.mp3"),
+    waveformPeaks: resolveManifestPeaks("ee-khalbita", "ee-khalbitha"),
     analysis: {
       bitrateKbps: 160,
       sampleRateHz: 44100,
@@ -258,6 +300,34 @@ export const FELIX_SELECTED_WORKS: SelectedWorkItem[] = [
     },
   },
 ];
+
+export function getAllSelectedWorks(): SelectedWorkItem[] {
+  const knownSlugs = new Set(FELIX_SELECTED_WORKS.map((w) => w.slug));
+  const extraEntries = Object.entries(AUDIO_MANIFEST_TRACKS).filter(
+    ([slug, entry]) =>
+      !knownSlugs.has(slug) && Boolean(entry.githubAssetId || entry.githubAssetUrl || entry.localPath)
+  );
+
+  const extras: SelectedWorkItem[] = extraEntries.map(([slug, entry], idx) => ({
+    number: String(FELIX_SELECTED_WORKS.length + idx + 1).padStart(2, "0"),
+    id: `github-audio-${slug}`,
+    slug,
+    title: entry.title || slug,
+    subtitle: "GitHub Audio Release",
+    category: "Original Production Study",
+    style: "Audio Release",
+    note: "Synced directly from the repository GitHub Releases audio library.",
+    durationSeconds: entry.durationSeconds || 0,
+    streamUrl:
+      entry.githubAssetId || entry.githubAssetUrl
+        ? `/api/github-audio/${slug}`
+        : entry.localPath || null,
+    waveformPeaks: entry.waveformPeaks || null,
+    analysis: null,
+  }));
+
+  return [...FELIX_SELECTED_WORKS, ...extras];
+}
 
 export function mapSelectedWorkToPlayable(item: SelectedWorkItem): PlayableTrack | null {
   if (!item.streamUrl) return null;

@@ -40,6 +40,13 @@ export default function LoginPage() {
       return;
     }
 
+    // Best-effort lightweight login timestamp (silently skipped if migration 0005 isn't run yet)
+    try {
+      await supabase.rpc("record_login_event", { p_provider: "email" });
+    } catch {
+      // non-blocking
+    }
+
     // Check role via user_roles
     const { data: roleRow } = await supabase
       .from("user_roles")

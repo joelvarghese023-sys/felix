@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import {
   FELIX_CONTACT,
   FELIX_PORTFOLIO_NOTE,
-  FELIX_SELECTED_WORKS,
+  getAllSelectedWorks,
   getPublishedTracks,
   mapTrackToPlayable,
 } from "@/lib/data/public";
@@ -65,7 +65,7 @@ export default async function MusicCataloguePage() {
         </div>
 
         <SelectedWorksColumns
-          works={FELIX_SELECTED_WORKS}
+          works={getAllSelectedWorks()}
           portfolioNote={FELIX_PORTFOLIO_NOTE}
           driveUrl={FELIX_CONTACT.portfolioDriveUrl}
           showAnalysis={true}

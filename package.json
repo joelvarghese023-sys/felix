@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "process-audio": "node scripts/process-audio.mjs",
+    "audio:push": "node scripts/push-audio-to-github.mjs",
     "init-admin": "node scripts/init-admin.mjs",
     "cleanup-orphans": "node scripts/cleanup-orphans.mjs"
   },
