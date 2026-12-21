@@ -10,8 +10,11 @@ test.describe("musicbyfelix Public, Auth & Security E2E", () => {
     await page.goto("/");
     await expect(page.locator("header")).toContainText("musicbyfelix");
     await expect(page.locator("h1")).toContainText(/Music\. Crafted with emotion\./i);
-    await expect(page.getByText(/MUSIC PRODUCER · MUSIC PROGRAMMER · PIANIST/i)).toBeVisible();
+    await expect(
+      page.getByText(/ASPIRING MUSIC PRODUCER · KEYBOARDIST · MUSIC PROGRAMMER/i)
+    ).toBeVisible();
     await expect(page.getByRole("heading", { name: /Production Services/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Innalekalil" })).toBeVisible();
 
     // Verify dark mode default
     const htmlClass = await page.locator("html").getAttribute("class");
@@ -72,20 +75,43 @@ test.describe("musicbyfelix Public, Auth & Security E2E", () => {
     await expect(page.getByText(/Please enter a valid email address/i)).toBeVisible();
   });
 
-  test("music catalogue search, filter controls, and view toggle work cleanly", async ({
+  test("music catalogue, columns/table toggle, about CV, and contact details work cleanly", async ({
     page,
   }) => {
     await page.goto("/music");
     await expect(page.getByLabel("Search music catalogue")).toBeVisible();
-    await expect(page.getByText(/Ee Angadi Kavalayil/i)).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Selected Production Projects/i })).toBeVisible();
+    await expect(page.getByText("Innalekalil")).toBeVisible();
+    await expect(page.getByText("Ee Angaadi Kavalayil")).toBeVisible();
+    await expect(page.getByText("Theru There")).toBeVisible();
+    await expect(page.getByText("Thodakkam Mangalyam")).toBeVisible();
+    await expect(page.getByText("Ee Khalbitha")).toBeVisible();
+
+    await page.getByRole("button", { name: /Table View/i }).click();
+    await expect(page.locator("table")).toBeVisible();
+    await expect(page.locator("table")).toContainText("LUFS");
+    await expect(page.locator("table")).toContainText("+0.4 dB");
+    await page.getByRole("button", { name: /Columns/i }).click();
+
     await page.getByLabel("Search music catalogue").fill("nocturne");
     await page.getByRole("button", { name: "List view" }).click();
     await page.getByRole("button", { name: "Grid view" }).click();
 
     await page.goto("/about");
-    await expect(page.getByText(/From Piano to Production/i)).toBeVisible();
+    await expect(page.getByText(/From Keyboard to Production/i)).toBeVisible();
     await expect(page.getByText(/Emotion Over Everything/i)).toBeVisible();
     await expect(page.getByText(/Mumbai Music Institute/i).first()).toBeVisible();
+    await expect(page.getByText(/August 2026/i).first()).toBeVisible();
+    await expect(page.getByText(/Christian & Contemporary Worship/i).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Core Skills/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Areas of Interest/i })).toBeVisible();
+    await expect(page.getByText("ivoryechobyfelix@gmail.com").first()).toBeVisible();
+    await expect(page.getByText("7506905257").first()).toBeVisible();
+
+    await page.goto("/contact");
+    await expect(page.getByText("ivoryechobyfelix@gmail.com").first()).toBeVisible();
+    await expect(page.getByText("7506905257").first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Google Drive Portfolio/i }).first()).toBeVisible();
 
     await page.goto("/studio");
     await expect(page.getByText(/Logic Pro 12/i).first()).toBeVisible();

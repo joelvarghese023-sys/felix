@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Mail, MapPin, Clock } from "lucide-react";
-import { getSiteShellData, getVisibleServices } from "@/lib/data/public";
+import { Mail, MapPin, Clock, Phone, ExternalLink } from "lucide-react";
+import { FELIX_CONTACT, getSiteShellData, getVisibleServices } from "@/lib/data/public";
 import { BookingForm } from "@/components/contact/booking-form";
 
 export const dynamic = "force-dynamic";
@@ -44,7 +44,26 @@ export default async function ContactPage({
                 <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                   Studio Email
                 </p>
-                <p className="text-[var(--text-primary)]">{settings.contact_email}</p>
+                <a
+                  href={`mailto:${settings.contact_email}`}
+                  className="text-[var(--text-primary)] hover:text-[var(--accent-gold)]"
+                >
+                  {settings.contact_email}
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Phone className="h-4 w-4 text-[var(--accent-gold)] mt-1" />
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                  Phone
+                </p>
+                <a
+                  href={`tel:${FELIX_CONTACT.phone}`}
+                  className="text-[var(--text-primary)] hover:text-[var(--accent-gold)]"
+                >
+                  {FELIX_CONTACT.phone}
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -63,6 +82,22 @@ export default async function ContactPage({
                   Availability
                 </p>
                 <p className="text-[var(--text-primary)]">{settings.availability_label}</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <ExternalLink className="h-4 w-4 text-[var(--accent-gold)] mt-1" />
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                  Full Audio Portfolio
+                </p>
+                <a
+                  href={FELIX_CONTACT.portfolioDriveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--accent-gold)] hover:underline"
+                >
+                  Google Drive Portfolio
+                </a>
               </div>
             </div>
           </div>

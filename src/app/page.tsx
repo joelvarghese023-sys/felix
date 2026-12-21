@@ -1,8 +1,18 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, AudioWaveform, Disc3, Headphones, Sliders, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  AudioWaveform,
+  Disc3,
+  ExternalLink,
+  Headphones,
+  Sliders,
+  Sparkles,
+} from "lucide-react";
 import {
   FELIX_ARTISTIC_DIRECTION,
+  FELIX_CONTACT,
+  FELIX_PORTFOLIO_NOTE,
   FELIX_SELECTED_WORKS,
   getPublishedAlbums,
   getPublishedComparisons,
@@ -13,6 +23,7 @@ import {
   mapTrackToPlayable,
 } from "@/lib/data/public";
 import { TrackCard } from "@/components/music/track-card";
+import { SelectedWorksColumns } from "@/components/music/selected-works-columns";
 import { AudioComparisonPlayer } from "@/components/audio/comparison-player";
 import { Badge } from "@/components/ui/primitives";
 import type { PlayableTrack } from "@/types/database";
@@ -55,7 +66,7 @@ export default async function HomePage() {
               <div className="flex items-center gap-3">
                 <span className="h-px w-8 bg-[#D4AF37]" />
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent-gold)]">
-                  {heroSec?.subtitle || "MUSIC PRODUCER · MUSIC PROGRAMMER · PIANIST"}
+                  {heroSec?.subtitle || "ASPIRING MUSIC PRODUCER · KEYBOARDIST · MUSIC PROGRAMMER"}
                 </p>
               </div>
 
@@ -84,6 +95,15 @@ export default async function HomePage() {
                   Explore My Work
                   <ArrowRight className="h-4 w-4 text-[var(--accent-gold)]" />
                 </Link>
+                <a
+                  href={FELIX_CONTACT.portfolioDriveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:underline"
+                >
+                  Google Drive Portfolio
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-4 text-[11px] text-[var(--text-muted)]">
@@ -113,10 +133,10 @@ export default async function HomePage() {
                         {settings.artist_name}
                       </p>
                       <p className="text-[11px] uppercase tracking-[0.18em] text-[#D4AF37]">
-                        Music Producer · Programmer · Pianist
+                        Aspiring Producer · Keyboardist · Programmer
                       </p>
                       <p className="max-w-xs text-xs leading-relaxed text-[#8C8678]">
-                        Master&apos;s in Music Production, Mumbai Music Institute (MMI). Approximately 10 years at the piano, focused on film music &amp; Malayalam cinema.
+                        Master&apos;s in Music Production, Mumbai Music Institute (MMI) · Completed Aug 2026. 10+ years of keyboard experience focused on Malayalam film music &amp; Indian contemporary production.
                       </p>
                     </div>
                     <div className="w-full border-t border-white/10 pt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#8C8678]">
@@ -165,30 +185,13 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {FELIX_SELECTED_WORKS.slice(0, 3).map((work) => (
-                  <article key={work.title} className="editorial-card flex flex-col justify-between p-6">
-                    <div className="space-y-3">
-                      <Badge
-                        variant={
-                          work.category === "Original Production Study" ? "gold" : "default"
-                        }
-                      >
-                        {work.category}
-                      </Badge>
-                      <h3 className="font-serif-editorial text-2xl font-medium text-[var(--text-primary)]">
-                        {work.title}
-                      </h3>
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--accent-gold)]">
-                        {work.style}
-                      </p>
-                      <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                        {work.note}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <SelectedWorksColumns
+                works={FELIX_SELECTED_WORKS}
+                portfolioNote={FELIX_PORTFOLIO_NOTE}
+                driveUrl={FELIX_CONTACT.portfolioDriveUrl}
+                showAnalysis={true}
+                defaultView="columns"
+              />
               <div className="flex flex-wrap items-center justify-between gap-4 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-4 text-xs text-[var(--text-secondary)]">
                 <span>
                   Covers, arrangements, and learning studies are clearly distinguished from official releases and professional credits.
@@ -197,7 +200,7 @@ export default async function HomePage() {
                   href="/music#explorations"
                   className="font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold)] hover:underline"
                 >
-                  View All Selected Works →
+                  Open Full Portfolio View →
                 </Link>
               </div>
             </div>

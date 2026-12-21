@@ -1,10 +1,15 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Award, Disc3, ArrowRight } from "lucide-react";
+import { Award, Disc3, ArrowRight, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import {
+  FELIX_AREAS_OF_INTEREST,
   FELIX_ARTISTIC_DIRECTION,
+  FELIX_CAREER_OBJECTIVE,
+  FELIX_CONTACT,
   FELIX_IDENTITY_FACTS,
+  FELIX_MUSICAL_EXPERIENCE,
+  FELIX_SKILLS,
   getSiteShellData,
 } from "@/lib/data/public";
 import { getPublicEnv } from "@/lib/env";
@@ -14,7 +19,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "About Felix Manoj",
   description:
-    "Felix Manoj — emerging music producer, music programmer, and pianist based in Mumbai, India, with a Master's in Music Production from MMI.",
+    "Felix Manoj — aspiring music producer, keyboardist, and music programmer based in Mumbai, Maharashtra. Master's in Music Production from MMI (August 2026).",
 };
 
 export default async function AboutPage() {
@@ -26,11 +31,13 @@ export default async function AboutPage() {
     "@type": "Person",
     name: settings.artist_name,
     alternateName: settings.wordmark_text,
-    jobTitle: "Music Producer, Music Programmer, Pianist",
+    jobTitle: "Aspiring Music Producer, Keyboardist, Music Programmer",
     alumniOf: "Mumbai Music Institute (MMI)",
+    email: `mailto:${FELIX_CONTACT.email}`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
       addressCountry: "IN",
     },
     description: settings.short_bio,
@@ -62,7 +69,7 @@ export default async function AboutPage() {
                   {settings.artist_name}
                 </p>
                 <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-[#D4AF37]">
-                  Music Producer · Programmer · Pianist
+                  Aspiring Producer · Keyboardist · Programmer
                 </p>
                 <p className="mt-3 text-xs text-[#8C8678]">{settings.location_label}</p>
               </div>
@@ -81,7 +88,29 @@ export default async function AboutPage() {
             {settings.full_bio}
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          {/* Direct Contact Strip */}
+          <div className="grid grid-cols-1 gap-3 border-y border-[var(--border-subtle)] py-4 text-xs sm:grid-cols-3">
+            <a
+              href={`tel:${FELIX_CONTACT.phone}`}
+              className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--accent-gold)]"
+            >
+              <Phone className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
+              {FELIX_CONTACT.phone}
+            </a>
+            <a
+              href={`mailto:${FELIX_CONTACT.email}`}
+              className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--accent-gold)] truncate"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold)]" />
+              <span className="truncate">{FELIX_CONTACT.email}</span>
+            </a>
+            <span className="flex items-center gap-2 text-[var(--text-secondary)]">
+              <MapPin className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
+              {FELIX_CONTACT.location}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href="/music"
               className="bg-[#D4AF37] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] hover:bg-[#E8D6AE]"
@@ -94,23 +123,38 @@ export default async function AboutPage() {
             >
               Connect &amp; Collaborate <ArrowRight className="h-4 w-4 text-[var(--accent-gold)]" />
             </Link>
+            <a
+              href={FELIX_CONTACT.portfolioDriveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-[var(--border-subtle)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)] hover:border-[var(--border-gold)]"
+            >
+              Google Drive Portfolio <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </section>
 
       {/* Two Primary Information Cards Underneath Biography */}
       <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="editorial-card p-7 space-y-3">
+        <div className="editorial-card p-7 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
-            01 · Musical Background
+            01 · Musical Experience
           </p>
-          <h2 className="font-serif-editorial text-2xl font-medium">From Piano to Production</h2>
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)] whitespace-pre-line">
-            {settings.musical_background}
-          </p>
+          <h2 className="font-serif-editorial text-2xl font-medium">From Keyboard to Production</h2>
+          <div className="space-y-4">
+            {FELIX_MUSICAL_EXPERIENCE.map((item) => (
+              <div key={item.title} className="space-y-1">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {item.summary}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="editorial-card p-7 space-y-3">
+        <div className="editorial-card p-7 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
             02 · Production Philosophy
           </p>
@@ -118,6 +162,62 @@ export default async function AboutPage() {
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] whitespace-pre-line">
             {settings.production_philosophy}
           </p>
+          <div className="border-t border-[var(--border-subtle)] pt-4 space-y-1">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold)]">
+              Education
+            </p>
+            <p className="text-sm font-medium text-[var(--text-primary)]">
+              Master&apos;s in Music Production — Mumbai Music Institute (MMI)
+            </p>
+            <p className="text-xs text-[var(--text-muted)]">Completed: August 2026</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Skills & Areas of Interest Columns */}
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="editorial-card p-7 space-y-5">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
+              03 · Technical Toolkit
+            </p>
+            <h2 className="mt-1 font-serif-editorial text-2xl font-medium">Core Skills</h2>
+          </div>
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-sm text-[var(--text-secondary)]">
+            {FELIX_SKILLS.map((skill, idx) => (
+              <li
+                key={skill}
+                className="flex items-start gap-2.5 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5"
+              >
+                <span className="font-mono text-[11px] text-[var(--accent-gold)] mt-0.5">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="text-xs leading-snug text-[var(--text-primary)]">{skill}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="editorial-card p-7 space-y-5">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
+              04 · Genres &amp; Focus
+            </p>
+            <h2 className="mt-1 font-serif-editorial text-2xl font-medium">Areas of Interest</h2>
+          </div>
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-sm text-[var(--text-secondary)]">
+            {FELIX_AREAS_OF_INTEREST.map((area, idx) => (
+              <li
+                key={area}
+                className="flex items-start gap-2.5 border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5"
+              >
+                <span className="font-mono text-[11px] text-[var(--accent-gold)] mt-0.5">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="text-xs leading-snug text-[var(--text-primary)]">{area}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -142,11 +242,11 @@ export default async function AboutPage() {
         </dl>
       </section>
 
-      {/* Artistic Direction & Education */}
+      {/* Artistic Direction & Career Objective */}
       <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="editorial-card p-7 space-y-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
-            03 · Artistic Direction
+            05 · Artistic Direction
           </p>
           <h2 className="font-serif-editorial text-2xl font-medium">Sonic Focus</h2>
           <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
@@ -163,14 +263,14 @@ export default async function AboutPage() {
 
         <div className="editorial-card p-7 space-y-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
-            04 · Education &amp; Ambition
+            06 · Career Objective
           </p>
-          <h2 className="font-serif-editorial text-2xl font-medium">Film Music &amp; Growth</h2>
+          <h2 className="font-serif-editorial text-2xl font-medium">Internship &amp; Growth</h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] whitespace-pre-line">
-            {settings.experience_summary}
+            {FELIX_CAREER_OBJECTIVE}
           </p>
           <p className="pt-2 text-xs text-[var(--accent-gold)] uppercase tracking-[0.14em]">
-            {settings.genres_influences}
+            {settings.location_label} · MMI Aug 2026
           </p>
         </div>
       </section>

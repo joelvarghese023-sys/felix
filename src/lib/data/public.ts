@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import felixPeaks from "@/lib/data/felix-peaks.json";
 import type {
   Album,
   ArtistSettings,
@@ -12,26 +13,101 @@ import type {
   WebsiteSection,
 } from "@/types/database";
 
+export interface SelectedWorkAnalysis {
+  bitrateKbps: number;
+  sampleRateHz: number;
+  channels: number;
+  lufs: number;
+  lra: number;
+  truePeakDb: number;
+  meanDb: number;
+  subBassDb: number;
+  lowMidDb: number;
+  midDb: number;
+  highsDb: number;
+  mixInsight: string;
+}
+
 export interface SelectedWorkItem {
+  number: string;
+  id: string;
+  slug: string;
   title: string;
+  subtitle: string;
   category: "Cover / Arrangement" | "Original Production Study";
   style: string;
   note: string;
+  durationSeconds: number;
+  streamUrl: string | null;
+  waveformPeaks: number[] | null;
+  analysis: SelectedWorkAnalysis | null;
 }
+
+export const FELIX_CONTACT = {
+  phone: "7506905257",
+  email: "ivoryechobyfelix@gmail.com",
+  location: "Mumbai, Maharashtra",
+  portfolioDriveUrl:
+    "https://drive.google.com/file/d/1mFrV_uvjl08Q3stWQ6IYsv6-PCZdWf7T/view?usp=drive_link",
+};
 
 export const FELIX_IDENTITY_FACTS: Array<{ label: string; value: string }> = [
   { label: "Name", value: "Felix Manoj" },
-  { label: "Profession", value: "Music Producer" },
-  { label: "Other Roles", value: "Music Programmer, Pianist" },
-  { label: "Location", value: "Mumbai, India" },
+  { label: "Positioning", value: "Aspiring Music Producer" },
+  { label: "Other Roles", value: "Keyboardist, Music Programmer" },
+  { label: "Location", value: "Mumbai, Maharashtra" },
   { label: "Education", value: "Master's in Music Production" },
-  { label: "Institute", value: "Mumbai Music Institute (MMI)" },
+  { label: "Institute", value: "Mumbai Music Institute (MMI) · Aug 2026" },
   { label: "DAW", value: "Logic Pro 12" },
-  { label: "Primary Instrument", value: "Piano" },
-  { label: "Piano Experience", value: "Approximately 10 years" },
-  { label: "Musical Foundation", value: "Western music" },
-  { label: "Special Interest", value: "Film music & background scores" },
+  { label: "Primary Instrument", value: "Keyboard / Piano" },
+  { label: "Experience", value: "10+ years" },
+  { label: "Phone", value: "7506905257" },
+  { label: "Email", value: "ivoryechobyfelix@gmail.com" },
+  { label: "Special Interest", value: "Malayalam Film Music & Indian Contemporary" },
 ];
+
+export const FELIX_SKILLS: string[] = [
+  "Logic Pro",
+  "MIDI Programming",
+  "Music Arrangement",
+  "VSTs & Software Instruments",
+  "Sound Selection & Layering",
+  "Basic Mixing & Mastering",
+  "Audio Editing",
+  "Keyboard / Piano",
+  "Chord Progressions & Music Theory",
+  "Basic Recording & Production",
+];
+
+export const FELIX_AREAS_OF_INTEREST: string[] = [
+  "Malayalam Music",
+  "Malayalam Film Music",
+  "Bollywood / Hindi Pop",
+  "Indian Contemporary Music",
+  "Christian & Contemporary Worship",
+  "Cinematic / Film-style Production",
+  "Sound Programming",
+  "Sound Design",
+];
+
+export const FELIX_MUSICAL_EXPERIENCE: Array<{ title: string; summary: string }> = [
+  {
+    title: "Keyboard / Piano — 10+ Years",
+    summary:
+      "Strong foundation in chords, melodies, accompaniment and song structures, with experience applying keyboard knowledge to arrangement and production.",
+  },
+  {
+    title: "Christian & Contemporary Worship Music",
+    summary:
+      "Strong familiarity with Christian and contemporary worship music, including keyboard-based accompaniment, chordal arrangements and ensemble-oriented settings. Interested in modern worship production.",
+  },
+];
+
+export const FELIX_CAREER_OBJECTIVE =
+  "To gain practical experience through a music production internship and learn directly from experienced producers, composers, musicians and engineers. I am open to different musical styles and eager to contribute while developing advanced production, sound programming, recording, arrangement, mixing and studio skills.";
+
+export const FELIX_PORTFOLIO_NOTE =
+  "These five Malayalam projects are presented in chronological order to show my growth in programming, arrangement, sound selection, VST use and production. The original vocal stems from the source recordings were retained; my contribution is the instrumental production, programming, arrangement, sound selection and supporting musical elements.";
 
 export const FELIX_ARTISTIC_DIRECTION: string[] = [
   "Cinematic and emotional music",
@@ -52,50 +128,154 @@ export const FELIX_STUDIO_SETUP: Array<{ category: string; item: string }> = [
   { category: "Monitoring", item: "Sennheiser HD 280 Pro and Roland KC-550" },
 ];
 
+const PEAKS_MAP = felixPeaks as Record<string, number[]>;
+
 export const FELIX_SELECTED_WORKS: SelectedWorkItem[] = [
   {
-    title: "South Indian-Inspired Instrumental Study",
-    category: "Original Production Study",
-    style: "Original Composition & Programming",
-    note: "Experimental instrumental built around custom chord progressions, rhythm programming, and layered arrangements.",
-  },
-  {
-    title: "Ee Angadi Kavalayil",
-    category: "Cover / Arrangement",
-    style: "Malayalam Film Music Exploration",
-    note: "Arrangement and production study exploring harmonic voicing, instrumentation, and programming in Logic Pro.",
-  },
-  {
+    number: "01",
+    id: "felix-work-01",
+    slug: "innalekalil",
     title: "Innalekalil",
+    subtitle: "Early Production Work",
     category: "Cover / Arrangement",
-    style: "Malayalam Film Music Exploration",
-    note: "Piano-led learning cover focusing on melodic phrasing and emotional pacing.",
+    style: "Malayalam · Instrumental Re-Production",
+    note: "An early project where I began developing my understanding of instrumental programming, basic arrangement and production workflow.",
+    durationSeconds: 197.15,
+    streamUrl: "/audio/01-innalekalil.mp3",
+    waveformPeaks: PEAKS_MAP["innalekalil"] || null,
+    analysis: {
+      bitrateKbps: 160,
+      sampleRateHz: 44100,
+      channels: 2,
+      lufs: -16.5,
+      lra: 8.3,
+      truePeakDb: -0.1,
+      meanDb: -18.7,
+      subBassDb: -22.1,
+      lowMidDb: -24.9,
+      midDb: -26.9,
+      highsDb: -37.2,
+      mixInsight:
+        "Healthy dynamic range (8.3 LU) and safe ceiling (-0.1 dBFS). ~2.5 dB quieter than streaming target (-14 LUFS); gentle bus glue and subtle >5 kHz air lift will add polish.",
+    },
   },
   {
-    title: "Thiru Thiru",
+    number: "02",
+    id: "felix-work-02",
+    slug: "ee-angaadi-kavalayil",
+    title: "Ee Angaadi Kavalayil",
+    subtitle: "Sound Selection & Arrangement",
     category: "Cover / Arrangement",
-    style: "Malayalam Film Music Exploration",
-    note: "Rhythm programming and layered virtual instrument arrangement study.",
+    style: "Malayalam · Instrumental Re-Production",
+    note: "Developed a better understanding of selecting appropriate sounds and applying them within a song arrangement, moving toward more intentional production.",
+    durationSeconds: 0,
+    streamUrl: null,
+    waveformPeaks: null,
+    analysis: null,
   },
   {
-    title: "Manna Jaya Jaya",
+    number: "03",
+    id: "felix-work-03",
+    slug: "theru-there",
+    title: "Theru There",
+    subtitle: "VSTs & Music Programming",
     category: "Cover / Arrangement",
-    style: "Malayalam Film Music Exploration",
-    note: "Harmonic and textural study blending expressive keyboard layers with cinematic atmosphere.",
+    style: "Malayalam · Instrumental Re-Production",
+    note: "Explored VST instruments, virtual sounds and programming techniques to build and shape the instrumental arrangement.",
+    durationSeconds: 244.43,
+    streamUrl: "/audio/03-theru-there.mp3",
+    waveformPeaks: PEAKS_MAP["theru-there"] || null,
+    analysis: {
+      bitrateKbps: 160,
+      sampleRateHz: 44100,
+      channels: 2,
+      lufs: -12.9,
+      lra: 7.0,
+      truePeakDb: 0.4,
+      meanDb: -14.6,
+      subBassDb: -17.9,
+      lowMidDb: -19.8,
+      midDb: -25.5,
+      highsDb: -34.4,
+      mixInsight:
+        "Loudest and brightest mix (-12.9 LUFS), but True Peak hits +0.4 dBFS (inter-sample clip risk). Set limiter ceiling to -1.0 dBTP and trim 250–400 Hz slightly to open vocal presence.",
+    },
   },
   {
-    title: "Thudakkam Mangalyam",
+    number: "04",
+    id: "felix-work-04",
+    slug: "thodakkam-mangalyam",
+    title: "Thodakkam Mangalyam",
+    subtitle: "Indian Rhythms",
     category: "Cover / Arrangement",
-    style: "Malayalam Film Music Exploration",
-    note: "Contemporary Indian arrangement and MIDI orchestration practice project.",
+    style: "Malayalam · Rhythm & Programming",
+    note: "Explored incorporating Indian rhythmic elements into contemporary production and integrating them with programmed instruments and modern arrangements.",
+    durationSeconds: 233.69,
+    streamUrl: "/audio/04-thodakkam-mangalyam.mp3",
+    waveformPeaks: PEAKS_MAP["thodakkam-mangalyam"] || null,
+    analysis: {
+      bitrateKbps: 160,
+      sampleRateHz: 44100,
+      channels: 2,
+      lufs: -17.9,
+      lra: 7.7,
+      truePeakDb: 0.0,
+      meanDb: -20.3,
+      subBassDb: -24.4,
+      lowMidDb: -25.8,
+      midDb: -27.7,
+      highsDb: -35.5,
+      mixInsight:
+        "Strong dynamic arrangement fusing melodic intro and Indian percussion, but sits ~3.9 dB below -14 LUFS with 0.0 dBFS peak. Parallel drum compression + -1.0 dBTP limiter will boost punch.",
+    },
   },
   {
-    title: "Ee Kalbitha",
+    number: "05",
+    id: "felix-work-05",
+    slug: "ee-khalbitha",
+    title: "Ee Khalbitha",
+    subtitle: "Production Skills & First Collaboration",
     category: "Cover / Arrangement",
-    style: "Malayalam Film Music Exploration",
-    note: "Learning project exploring melody, harmony, and DAW workflow depth.",
+    style: "Malayalam · Guitarist Collaboration",
+    note: "Combined my learning in sound selection, VSTs, MIDI programming, arrangement and Indian rhythmic elements. This was also my first experience collaborating with a guitarist and incorporating a recorded guitar performance into the production.",
+    durationSeconds: 246.62,
+    streamUrl: "/audio/05-ee-khalbitha.mp3",
+    waveformPeaks: PEAKS_MAP["ee-khalbitha"] || null,
+    analysis: {
+      bitrateKbps: 160,
+      sampleRateHz: 44100,
+      channels: 2,
+      lufs: -15.7,
+      lra: 4.4,
+      truePeakDb: -0.2,
+      meanDb: -17.2,
+      subBassDb: -20.1,
+      lowMidDb: -23.5,
+      midDb: -26.7,
+      highsDb: -39.3,
+      mixInsight:
+        "Most consistent dynamic control (LRA 4.4 LU) with live electric guitar intro & solo. Highs >5 kHz are darkest of the set (-39.3 dB) — subtle 3–4 kHz guitar presence & air shelf will elevate sparkle. (Verify song title label: audio sings 'Minnaram veyilil / Ishq Hai'.)",
+    },
   },
 ];
+
+export function mapSelectedWorkToPlayable(item: SelectedWorkItem): PlayableTrack | null {
+  if (!item.streamUrl) return null;
+  return {
+    id: item.id,
+    slug: item.slug,
+    title: `${item.number} — ${item.title}`,
+    artistName: "Felix Manoj (Instrumental Re-Production)",
+    primaryGenre: item.style,
+    mood: item.subtitle,
+    durationSeconds: item.durationSeconds,
+    artworkUrl: null,
+    streamUrl: item.streamUrl,
+    waveformPeaks: item.waveformPeaks,
+    albumTitle: "Selected Production Projects",
+    releaseDate: "2026",
+  };
+}
 
 export const DEFAULT_ARTIST_SETTINGS: ArtistSettings = {
   id: "default",
@@ -107,26 +287,24 @@ export const DEFAULT_ARTIST_SETTINGS: ArtistSettings = {
   hero_image_url: null,
   profile_image_url: null,
   short_bio:
-    "An emerging music producer and pianist with a passion for cinematic sound, expressive melodies and thoughtful arrangements. Exploring the intersection of Indian musical influences and Western musical expression through production, programming and sound.",
+    "Aspiring music producer with a strong musical foundation and 10+ years of keyboard experience. Completed a Master's in Music Production from Mumbai Music Institute (MMI) in August 2026. Focused on Malayalam film music, Bollywood/Hindi pop, Indian contemporary, and cinematic production.",
   full_bio:
-    "I'm Felix Manoj, a music producer, programmer and pianist based in Mumbai, India.\n\nMy musical journey began with the piano, an instrument I've been playing for around a decade. What started as a passion for playing music gradually evolved into a deeper interest in music production, arrangement, sound design and the art of musical storytelling.\n\nHaving completed my Master's in Music Production from Mumbai Music Institute (MMI), I've developed a foundation in music production and programming, working primarily with Logic Pro.\n\nMy musical interests span across contemporary Indian music, Western harmonies, cinematic arrangements and film scores. I am particularly drawn to Malayalam film music and the way composers use melodies, instrumentation and sound to bring stories and emotions to life.\n\nI aspire to grow within the Indian film music industry, collaborating with musicians and composers, learning through practical experience and continually developing my own musical identity.",
+    "Aspiring music producer with a strong musical foundation and 10+ years of keyboard experience. Completed a Master's in Music Production from Mumbai Music Institute (MMI) in August 2026.\n\nMy primary focus is Malayalam music, with a strong interest in Bollywood/Hindi pop, Indian contemporary and film-style production. I work with Logic Pro, MIDI programming, arrangement, VSTs, sound selection and basic mixing/mastering, and I am eager to develop further in advanced production, sound programming, sound design and professional studio workflows.\n\nStrong familiarity with Christian and contemporary worship music, including keyboard-based accompaniment, chordal arrangements and ensemble-oriented settings.",
   musical_background:
-    "My musical foundation comes from approximately ten years of piano playing and an appreciation for Western music. Over time, I developed an interest in music production, exploring how different instruments, harmonies and rhythms can come together to create a musical experience.",
+    "Keyboard / Piano — 10+ Years. Strong foundation in chords, melodies, accompaniment and song structures, with experience applying keyboard knowledge to arrangement and production.",
   production_philosophy:
     "I believe music is more than sounds and arrangements. Every melody, instrument and musical detail contributes to the emotion of a composition. My approach is centred around thoughtful arrangements, expressive instrumentation and creating sounds that serve the music.",
-  genres_influences:
-    "Malayalam Film Music, Background Scores, Contemporary Indian Arrangements, Western Harmony, Piano-Driven Compositions, Sound Design",
-  experience_summary:
-    "Master's in Music Production — Mumbai Music Institute (MMI). Currently building practical experience in film music production, MIDI programming, and arrangement while open to assisting composers, production houses, and collaborating artists.",
+  genres_influences: FELIX_AREAS_OF_INTEREST.join(" · "),
+  experience_summary: FELIX_CAREER_OBJECTIVE,
   achievements: [],
   studio_photos: [],
-  contact_email: "studio@musicbyfelix.example",
-  location_label: "Mumbai, India",
+  contact_email: FELIX_CONTACT.email,
+  location_label: FELIX_CONTACT.location,
   availability_label:
-    "Open to collaborations, production opportunities & industry experience",
-  seo_title: "musicbyfelix — Felix Manoj | Music Producer · Programmer · Pianist",
+    "Open to music production internships, collaborations & studio opportunities",
+  seo_title: "musicbyfelix — Felix Manoj | Aspiring Music Producer · Keyboardist · Programmer",
   seo_description:
-    "musicbyfelix is the portfolio of Felix Manoj — an emerging music producer, music programmer, and pianist based in Mumbai, India, focused on film music and Malayalam cinema.",
+    "Portfolio of Felix Manoj (musicbyfelix) — aspiring music producer, keyboardist, and music programmer based in Mumbai, Maharashtra. MMI Master's in Music Production (Aug 2026).",
   og_image_url: null,
   footer_text:
     "Crafting sounds. Expressing emotions. Telling stories through music.",
@@ -163,7 +341,7 @@ export const DEFAULT_SERVICES: StudioService[] = [
       "Cinematic arrangement drafts",
       "Layered instrumentation & orchestration",
       "Logic Pro 12 project & stem delivery",
-      "Iterative director/composer revisions",
+      "Iterative revisions with composers/directors",
     ],
     price_label: "Custom Project Quote",
     show_price: false,
@@ -180,9 +358,9 @@ export const DEFAULT_SERVICES: StudioService[] = [
     title: "Music Programming",
     category: "Programming",
     short_summary:
-      "MIDI programming, virtual instruments, rhythms and arrangements.",
+      "MIDI programming, VSTs, virtual instruments, Indian rhythms and arrangements.",
     description:
-      "Detailed MIDI mockups, expressive virtual instrument performances, Indian and contemporary rhythm programming, and structured arrangement preparation in Logic Pro 12.",
+      "Detailed MIDI mockups, expressive VST performances, Indian and contemporary rhythm programming, and structured arrangement preparation in Logic Pro 12.",
     deliverables: [
       "Expressive MIDI & virtual instrument tracks",
       "Rhythm & percussion programming",
@@ -201,16 +379,16 @@ export const DEFAULT_SERVICES: StudioService[] = [
   {
     id: "svc-piano",
     slug: "piano-and-keys",
-    title: "Piano",
+    title: "Keyboard / Piano",
     category: "Keys & Harmony",
     short_summary:
-      "Piano performance, harmonies, melodies and musical expression.",
+      "10+ years of keyboard/piano performance, worship accompaniment, chords & melodies.",
     description:
-      "Rooted in approximately 10 years of piano playing and Western musical foundations — expressive keyboard parts, chord voicings, and piano-led sketching for songs and scores.",
+      "Rooted in 10+ years of keyboard and piano experience, Western harmonic theory, and contemporary worship ensemble playing.",
     deliverables: [
-      "Clean MIDI & stereo audio piano takes",
-      "Harmonic re-harmonization & voicings",
-      "Melodic sketches & motif exploration",
+      "Clean MIDI & stereo audio keyboard takes",
+      "Chord progressions & voicings",
+      "Melodic sketches & accompaniment beds",
     ],
     price_label: "Custom Project Quote",
     show_price: false,
@@ -227,14 +405,14 @@ export const DEFAULT_SERVICES: StudioService[] = [
     title: "Audio Production",
     category: "Production Workflow",
     short_summary:
-      "Recording, editing, mixing and production workflows.",
+      "Audio editing, basic mixing & mastering, recording and DAW workflows.",
     description:
-      "Clean DAW session organization, vocal and instrument recording preparation, editing, balancing, and collaborative production workflows built in Logic Pro 12 with Waves and stock plugins.",
+      "Clean Logic Pro session organization, audio editing, basic mixing & mastering passes, and collaborative studio workflow support.",
     deliverables: [
       "Organized Logic Pro session & edits",
-      "Clean vocal/instrument comping",
-      "Balanced rough & final mix passes",
-      "Organized stereo & stem exports",
+      "Basic recording & vocal editing support",
+      "Balanced rough & streaming mix passes",
+      "Stereo & stem exports",
     ],
     price_label: "Custom Project Quote",
     show_price: false,
@@ -249,13 +427,22 @@ export const DEFAULT_SERVICES: StudioService[] = [
 
 export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
   {
+    id: "soc-gdrive",
+    platform: "Google Drive Portfolio",
+    label: "Google Drive Portfolio",
+    url: FELIX_CONTACT.portfolioDriveUrl,
+    icon_name: "folder",
+    is_visible: true,
+    display_order: 1,
+  },
+  {
     id: "soc-ig",
     platform: "Instagram",
     label: "Instagram",
     url: "https://instagram.com",
     icon_name: "instagram",
     is_visible: true,
-    display_order: 1,
+    display_order: 2,
   },
   {
     id: "soc-yt",
@@ -264,7 +451,7 @@ export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
     url: "https://youtube.com",
     icon_name: "youtube",
     is_visible: true,
-    display_order: 2,
+    display_order: 3,
   },
   {
     id: "soc-sp",
@@ -272,15 +459,6 @@ export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
     label: "Spotify",
     url: "https://open.spotify.com",
     icon_name: "disc",
-    is_visible: true,
-    display_order: 3,
-  },
-  {
-    id: "soc-sc",
-    platform: "SoundCloud",
-    label: "SoundCloud",
-    url: "https://soundcloud.com",
-    icon_name: "audio-lines",
     is_visible: true,
     display_order: 4,
   },
@@ -378,15 +556,9 @@ export async function getPublishedTracks(options?: {
     .eq("status", "published")
     .eq("visibility", "public");
 
-  if (options?.featuredOnly) {
-    query = query.eq("is_featured", true);
-  }
-  if (options?.genre && options.genre !== "all") {
-    query = query.eq("primary_genre", options.genre);
-  }
-  if (options?.mood && options.mood !== "all") {
-    query = query.eq("mood", options.mood);
-  }
+  if (options?.featuredOnly) query = query.eq("is_featured", true);
+  if (options?.genre && options.genre !== "all") query = query.eq("primary_genre", options.genre);
+  if (options?.mood && options.mood !== "all") query = query.eq("mood", options.mood);
   if (options?.year && options.year !== "all") {
     query = query
       .gte("release_date", `${options.year}-01-01`)
@@ -417,10 +589,7 @@ export async function getPublishedTracks(options?: {
       break;
   }
 
-  if (options?.limit) {
-    query = query.limit(options.limit);
-  }
-
+  if (options?.limit) query = query.limit(options.limit);
   const { data } = await query;
   return (data as Track[]) || [];
 }
@@ -459,13 +628,8 @@ export async function getPublishedAlbums(options?: {
     .eq("status", "published")
     .order("release_date", { ascending: false, nullsFirst: false });
 
-  if (options?.featuredOnly) {
-    query = query.eq("is_featured", true);
-  }
-  if (options?.limit) {
-    query = query.limit(options.limit);
-  }
-
+  if (options?.featuredOnly) query = query.eq("is_featured", true);
+  if (options?.limit) query = query.limit(options.limit);
   const { data } = await query;
   return (data as Album[]) || [];
 }
@@ -515,10 +679,7 @@ export async function getPublishedPlaylists(options?: {
     .order("is_editorial", { ascending: false })
     .order("created_at", { ascending: false });
 
-  if (options?.featuredOnly) {
-    query = query.eq("is_featured", true);
-  }
-
+  if (options?.featuredOnly) query = query.eq("is_featured", true);
   const { data } = await query;
   return (data as Playlist[]) || [];
 }
@@ -537,13 +698,8 @@ export async function getPublishedProductionCredits(options?: {
     .order("display_order", { ascending: true })
     .order("release_year", { ascending: false, nullsFirst: false });
 
-  if (options?.featuredOnly) {
-    query = query.eq("is_featured", true);
-  }
-  if (options?.limit) {
-    query = query.limit(options.limit);
-  }
-
+  if (options?.featuredOnly) query = query.eq("is_featured", true);
+  if (options?.limit) query = query.limit(options.limit);
   const { data } = await query;
   return (data as ProductionCredit[]) || [];
 }
@@ -560,10 +716,7 @@ export async function getPublishedComparisons(options?: {
     .eq("status", "published")
     .order("display_order", { ascending: true });
 
-  if (options?.featuredOnly) {
-    query = query.eq("is_featured", true);
-  }
-
+  if (options?.featuredOnly) query = query.eq("is_featured", true);
   const { data: rows } = await query;
   if (!rows || rows.length === 0) return [];
 
